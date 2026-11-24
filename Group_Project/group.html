@@ -1465,15 +1465,212 @@ G('gp5-play').onclick=play;G('gp5-step').onclick=function(){clearInterval(timer)
 <!-- ============ END SLIDE 5 ============ -->
 
 <!-- ============ SLIDE 6 : الأسبوع السادس ============ -->
-<div id="slide-6" class="slide content-slide">
+<div id="slide-6" class="slide content-slide rich-slide">
+<style>
+.gp6-obj{background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:10px 16px;margin:12px 0}
+.gp6-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.gp6-two>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.gp6-two>div b{display:block;margin-bottom:4px}
+@media (max-width:760px){.gp6-two{grid-template-columns:1fr}}
+.gp6-fail{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.gp6-fail>div{background:var(--card);border:1.5px solid var(--line);border-inline-start:5px solid var(--red);border-radius:10px;padding:8px 10px;font-size:calc(15px * var(--fs))}
+@media (max-width:760px){.gp6-fail{grid-template-columns:1fr 1fr}}
+.gp6-mx{display:grid;grid-template-columns:auto 1fr 1fr;gap:6px;margin:10px 0;max-width:620px}
+.gp6-mx>div{border-radius:10px;padding:10px;text-align:center;font-weight:700;min-height:62px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.gp6-mx .hd{background:none;color:var(--muted,#666);font-weight:700;min-height:0;padding:4px}
+.gp6-mx .c-h{background:#fde2e1;color:#991b1b;border:2px solid #ef4444}
+.gp6-mx .c-m{background:#fef3c7;color:#92400e;border:2px solid #f59e0b}
+.gp6-mx .c-l{background:#dcfce7;color:#166534;border:2px solid #22c55e}
+.gp6-mx .chipx{display:inline-block;background:#fff;color:#111;border-radius:999px;padding:1px 10px;font-size:calc(13px * var(--fs));margin:2px auto;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.gp6-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gp6-ctl button{font:inherit;font-weight:700;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;cursor:pointer}
+.gp6-ctl button.on{background:var(--orange);color:#fff;border-color:var(--orange)}
+.gp6-say{background:var(--card);border-inline-start:5px solid var(--orange);border-radius:10px;padding:8px 12px;min-height:3em}
+.gp6-ladder{display:flex;flex-wrap:wrap;align-items:stretch;gap:6px;margin:10px 0}
+.gp6-ladder>div{flex:1;min-width:120px;border-radius:10px;padding:8px;text-align:center;color:#fff;font-weight:700}
+.gp6-ladder small{display:block;font-weight:400;opacity:.95}
+.gp6-act{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:12px 16px;margin:14px 0}
+.gp6-act h4{margin:0 0 6px;color:var(--blue);font-size:calc(18px * var(--fs))}
+.gp6-act a.btn{display:inline-block;background:#1e1b4b;color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;text-decoration:none;margin-top:6px}
+</style>
+
   <span class="chip">الأسبوع السادس</span>
-  <div class="coming-soon">
-    <svg class="big-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3" filter="url(#sketchy)"/><path d="M20 11 V21 L27 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-    <p class="cs-title">تنزل لاحقاً</p>
-    <p class="cs-sub">محتوى هذا الأسبوع سيُضاف قريباً.</p>
+  <h2 class="page-title">حين تسوء الأمور: إدارة المخاطر في المشروع الجماعيّ</h2>
+  <svg class="page-underline" viewBox="0 0 320 30" preserveAspectRatio="none"><path d="M5 8 Q80 0 160 8 T315 8" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" filter="url(#sketchy)"/></svg>
+
+  <p class="lead-paragraph">تعلّمنا في الأسابيع الماضية الفريق والميثاق (١)، وكلود وحدوده (٢)، والفحص قبل النشر (٣)، والمتطلّبات التي تُفحص (٤)، ونقاط الفحص والدمج (٥). لكن ماذا نفعل حين <b>تسوء الأمور فعلًا</b>؟ هذا الأسبوع نتعلّم أن نتوقّع المشكلة <b>قبل</b> أن تقع، وأن نختار ردّنا عليها بهدوء، ثمّ نطبّق ذلك في نشاط <b>«ليلة التسليم»</b>.</p>
+
+  <div class="gp6-obj"><b>بعد هذه المحاضرة ستستطيع أن:</b>
+    <ul>
+      <li>تفرّق بين <b>الخطر</b> و<b>المشكلة</b>.</li>
+      <li>تقدّر كلّ خطرٍ بسؤالين: <b>الاحتمال</b> و<b>الأثر</b>، وتبدأ بالأخطر.</li>
+      <li>تكتب <b>سجلّ مخاطر</b> بسيطًا لفريقك قبل البدء.</li>
+      <li>تختار واحدةً من <b>الطرق الأربع</b> للتعامل مع الخطر: التجنّب، والتقليل، والنقل، والقبول.</li>
+      <li>تطبّق ثلاث قواعد عمليّة: <b>الأبكر أرخص</b>، و<b>لا تفترض بل افحص</b>، و<b>الصراحة تحميك</b>.</li>
+    </ul>
   </div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>📖 مصطلحات تحتاجها أوّلًا</span></div>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>المصطلح</th><th>المعنى</th><th>مثال من مشروعنا</th></tr>
+    <tr><td>الخطر <span class="ltr-inline">(Risk)</span></td><td>شيءٌ قد يحدث، وإن حدث أضرّ بالمشروع</td><td>عضوٌ قد يختفي قبل التسليم</td></tr>
+    <tr><td>المشكلة <span class="ltr-inline">(Issue)</span></td><td>خطرٌ وقع فعلًا ويحتاج حلًّا الآن</td><td>ملف zip وصل فارغًا</td></tr>
+    <tr><td>الاحتمال <span class="ltr-inline">(Likelihood)</span></td><td>ما مدى توقّع حدوث الخطر؟</td><td>انقطاع الكهرباء ليلًا: عالٍ</td></tr>
+    <tr><td>الأثر <span class="ltr-inline">(Impact)</span></td><td>كم يضرّ المشروع إن حدث؟</td><td>عضوٌ لا يسلّم: أثر عالٍ</td></tr>
+    <tr><td>الأولويّة <span class="ltr-inline">(Priority)</span></td><td>الاحتمال × الأثر؛ نبدأ بالأعلى</td><td>عضوٌ لا يسلّم قبل خطأٍ إملائيّ</td></tr>
+    <tr><td>سجلّ المخاطر <span class="ltr-inline">(Risk Register)</span></td><td>جدولٌ يكتبه الفريق قبل البدء: الخطر، والاحتمال، والأثر، والإجراء</td><td>«الكهرباء تنقطع — عالٍ — عالٍ — نسخة عند عضوين»</td></tr>
+    <tr><td>الاستجابة <span class="ltr-inline">(Response)</span></td><td>طريقة التعامل مع الخطر: تجنّب، أو تقليل، أو نقل، أو قبول</td><td>موعدٌ داخليّ قبل التسليم بيوم = تقليل</td></tr>
+    <tr><td>الخطّة البديلة <span class="ltr-inline">(Plan B)</span></td><td>ما نفعله إن وقع الخطر رغم الاستعداد</td><td>لابتوب المختبر الاحتياطيّ</td></tr>
+  </table></div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>١ · لماذا هذا الأسبوع؟ ما حدث فعلًا</span></div>
+  <p>في مشروع «مختبر التفكيك» وقعت هذه الأمور فعلًا (بلا أسماء):</p>
+  <div class="gp6-fail">
+    <div>📦 فريقٌ كامل سلّم <b>ملف zip فارغًا</b>.</div>
+    <div>👯 جهازٌ <b>تكرّر</b> عند طالبين، وجهازٌ آخر لم يعمله أحد.</div>
+    <div>📄 ملفٌّ <b>منسوخ حرفيًّا</b> من ملفّ زميل، وانكشف بمقارنةٍ بسيطة.</div>
+    <div>✂️ ملفٌّ <b>مقطوع في منتصفه</b>.</div>
+    <div>🔢 ملفّات <b>بأرقامٍ خاطئة</b>.</div>
+    <div>⏰ <b>تسليمٌ متأخّر</b>.</div>
+  </div>
+  <div class="takeaway"><b>الخلاصة:</b> كلّ هذه كانت «مخاطر» يمكن توقّعها قبل أن تقع.</div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٢ · ما الخطر؟</span></div>
+  <p><b>الخطر</b> شيءٌ قد يحدث، وإن حدث أضرّ بالمشروع. وليست كلّ مشكلةٍ خطرًا: <b>المشكلة وقعت</b>، أمّا <b>الخطر فلم يقع بعد</b>، ولذلك تستطيع أن تستعدّ له.</p>
+  <div class="gp6-two">
+    <div><b>أمثلة على مخاطر</b>عضوٌ يختفي · الكهرباء تنقطع · كلود يكتب معلومةً خاطئة بثقة · الملفّ يعمل في اللابتوب ويتعطّل في الهاتف.</div>
+    <div><b>الفرق في جملة</b>«قد ينقطع التيّار ليلة التسليم» = خطر. «انقطع التيّار والملفّ لم يُحفظ» = مشكلة.</div>
+  </div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٣ · الاحتمال × الأثر</span></div>
+  <p>لكلّ خطرٍ سؤالان: <b>ما احتمال أن يحدث؟</b> و<b>إن حدث، كم يضرّ؟</b> اضغط على أيّ خطرٍ لترى موقعه في المصفوفة وما نفعله معه.</p>
+  <div class="gp6-mx">
+    <div class="hd"></div><div class="hd">أثرٌ منخفض</div><div class="hd">أثرٌ عالٍ</div>
+    <div class="hd">احتمالٌ عالٍ</div><div class="c-m" id="gp6-c-hl">متوسّطة</div><div class="c-h" id="gp6-c-hh">عالية ⚠</div>
+    <div class="hd">احتمالٌ منخفض</div><div class="c-l" id="gp6-c-ll">منخفضة</div><div class="c-m" id="gp6-c-lh">متوسّطة</div>
+  </div>
+  <div class="gp6-ctl" id="gp6-risks">
+    <button data-c="hh" data-t="عضوٌ لا يسلّم: احتماله عالٍ وأثره عالٍ ← <b>أولويّة قصوى</b>. الإجراء: موعدٌ داخليّ قبل التسليم بيوم، وبديلٌ محدّد بالاسم.">👤 عضوٌ لا يسلّم</button>
+    <button data-c="hh" data-t="انقطاع الكهرباء ليلة التسليم: محتمل جدًّا عندنا، وأثره عالٍ ← <b>أولويّة قصوى</b>. الإجراء: نسخةٌ احتياطيّة عند عضوين، وحفظٌ مستمرّ.">🔌 انقطاع الكهرباء</button>
+    <button data-c="hl" data-t="خطأٌ إملائيّ في صفحة: محتمل لكنّ أثره صغير ← <b>متوسّطة</b>. الإجراء: نسجّله ونصلحه بعد التسليم (قبول).">✏️ خطأٌ إملائيّ</button>
+    <button data-c="ll" data-t="أيقونةٌ صغيرة لا تظهر: نادر وأثره بسيط ← <b>منخفضة</b>. نقبله ولا نصرف عليه وقتًا ليلة التسليم.">🖼️ أيقونةٌ صغيرة</button>
+    <button data-c="lh" data-t="تعطّل منصّة الكلّيّة: نادر لكنّ أثره كبير ← <b>متوسّطة</b>. الإجراء: نعرف مسبقًا طريقةً ثانية للتسليم (بريد المدرّس مثلًا).">🏫 تعطّل منصّة الكلّيّة</button>
+    <button data-c="hh" data-t="ملف zip فارغ أو ناقص: حدث فعلًا عندنا، وأثره عالٍ ← <b>أولويّة قصوى</b>. الإجراء: نفتح الـ zip ونعدّ الملفّات قبل الإرسال.">📦 zip فارغ</button>
+  </div>
+  <div class="gp6-say" id="gp6-say">اضغط على أحد المخاطر أعلاه.</div>
+  <div class="takeaway"><b>القاعدة:</b> ابدأ دائمًا بالمربّع الأحمر: <b>احتمالٌ عالٍ وأثرٌ عالٍ</b>.</div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٤ · سجلّ المخاطر</span></div>
+  <p>جدولٌ بسيط يكتبه الفريق <b>قبل أن يبدأ</b>، ويرجع إليه وقت المشاكل. له أربعة أعمدة:</p>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>الخطر</th><th>الاحتمال</th><th>الأثر</th><th>الإجراء</th></tr>
+    <tr><td>عضوٌ يختفي</td><td>عالٍ</td><td>عالٍ</td><td>موعدٌ داخليّ قبل التسليم بيوم + بديلٌ محدّد</td></tr>
+    <tr><td>الكهرباء تنقطع</td><td>عالٍ</td><td>عالٍ</td><td>نسخةٌ احتياطيّة عند عضوين</td></tr>
+    <tr><td>zip فارغ أو ناقص</td><td>متوسّط</td><td>عالٍ</td><td>نفتح الـ zip ونعدّ الملفّات قبل الإرسال</td></tr>
+  </table></div>
+  <div class="oops"><span class="o-i">⚠</span><div>«مشاكل ممكن تصير · نحاول» <b>ليس سطرًا في السجلّ</b>. الخطر يجب أن يكون محدّدًا، والإجراء شيئًا يُنفَّذ. والسجلّ يصف <b>مواقف لا أشخاصًا</b>.</div></div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٥ · أربع طرق للتعامل مع الخطر</span></div>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>الطريقة</th><th>المعنى</th><th>مثال</th></tr>
+    <tr><td><b>التجنّب</b></td><td>نمنعه من أساسه</td><td>نرفض أن نأخذ ملفّ زميلٍ جاهزًا</td></tr>
+    <tr><td><b>التقليل</b></td><td>نقلّل احتماله أو أثره</td><td>نسخةٌ احتياطيّة، وموعدٌ داخليّ، وفحص الـ zip</td></tr>
+    <tr><td><b>النقل</b></td><td>جهةٌ أخرى تتحمّله</td><td>لابتوب المختبر الاحتياطيّ، ومكتب طباعة يضمن الإعادة</td></tr>
+    <tr><td><b>القبول</b></td><td>نعرفه ونقرّر ألّا نصرف عليه</td><td>خطأٌ إملائيّ صغير نسجّله ونصلحه لاحقًا</td></tr>
+  </table></div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٦ · ثلاث قواعد لليلة التسليم</span></div>
+  <p><b>١) الأبكر أرخص:</b> كلّما تأخّر اكتشاف الخطأ ارتفعت كلفته.</p>
+  <div class="gp6-ladder">
+    <div style="background:#16a34a">العضو<small>دقائق لإصلاحه</small></div>
+    <div style="background:#65a30d">القائد<small>ساعة</small></div>
+    <div style="background:#d97706">المنسّق<small>إعادة دمج</small></div>
+    <div style="background:#dc2626">المستخدم<small>الأغلى: ضاعت الثقة</small></div>
+  </div>
+  <p><b>٢) لا تفترض، افحص:</b> افتح الـ zip، وجرّب على الهاتف، وتحقّق من كلام كلود.</p>
+  <p><b>٣) الصراحة تحميك:</b> أخبر المنسّق بما ينقص ومن عمل ماذا، <b>قبل</b> أن يكتشفه هو.</p>
+
+  <div class="gp6-act">
+    <h4>🌙 نشاط الأسبوع: «ليلة التسليم»</h4>
+    <p style="margin:0">أنت <b>قائد فريق</b>، والتسليم غدًا الساعة ٨ صباحًا. تمرّ الليلة بـ <b>١٧ قرارًا</b>، ثمّ تحدّياتٌ سريعة حتّى ينتهي الوقت. الدرجة نصفها من أوّل محاولة في القرارات ونصفها من التحدّيات، والتحدّي الخاطئ ينقص نصف نقطة، فلا تخمّن. عدّادا <b>الجودة</b> و<b>الثقة</b> في الأعلى يبيّنان أثر قراراتك على الفريق. (الأشخاص والأحداث محاكاة.)</p>
+    <p class="mini-note" style="margin:6px 0 0">يُفتح النشاط في المحاضرة برمز بطاقتك ورمز النشاط الذي يعطيه المدرّس.</p>
+    <a class="btn" href="https://ameer.itbabylon.org/gp-night/" target="_blank" rel="noopener">🌙 افتح «ليلة التسليم» ↗</a>
+  </div>
+
+  <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>📝 أسئلة المراجعة</span></div>
+  <p class="dt-cap">أوّلًا · الاختيار من متعدد</p>
+  <div class="mcq-item"><span class="q-num">١.</span> أيّ العبارات الآتية تصف <b>خطرًا</b> لا مشكلة؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> وصل ملف الـ zip فارغًا إلى المنسّق</li>
+      <li><span class="opt-letter">ب)</span> انقطع التيّار وضاع ملفّ لم يُحفظ</li>
+      <li><span class="opt-letter">ج)</span> قد يختفي أحد الأعضاء قبل التسليم</li>
+      <li><span class="opt-letter">د)</span> تأخّر الفريق عن موعد التسليم</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٢.</span> بأيّ خطرٍ يبدأ الفريق؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> احتمالٌ منخفض وأثرٌ منخفض</li>
+      <li><span class="opt-letter">ب)</span> احتمالٌ عالٍ وأثرٌ عالٍ</li>
+      <li><span class="opt-letter">ج)</span> احتمالٌ عالٍ وأثرٌ منخفض</li>
+      <li><span class="opt-letter">د)</span> الخطر الذي ذُكر أوّلًا في الاجتماع</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٣.</span> أخذ الفريق نسخةً احتياطيّة عند عضوين خوفًا من انقطاع الكهرباء. هذه استجابة:
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> تجنّب</li>
+      <li><span class="opt-letter">ب)</span> نقل</li>
+      <li><span class="opt-letter">ج)</span> قبول</li>
+      <li><span class="opt-letter">د)</span> تقليل</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٤.</span> أيّ سطرٍ يصلح في سجلّ المخاطر؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> «zip ناقص — متوسّط — عالٍ — نعدّ الملفّات قبل الإرسال»</li>
+      <li><span class="opt-letter">ب)</span> «مشاكل ممكن تصير — نحاول»</li>
+      <li><span class="opt-letter">ج)</span> «فلان كسول — عالٍ — عالٍ — نراقبه»</li>
+      <li><span class="opt-letter">د)</span> «كلّ شيء سيكون بخير»</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٥.</span> من الأرخص أن يكتشف الخطأ؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> المستخدم</li>
+      <li><span class="opt-letter">ب)</span> المنسّق</li>
+      <li><span class="opt-letter">ج)</span> العضو نفسه</li>
+      <li><span class="opt-letter">د)</span> مدير المشروع</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٦.</span> استعمال لابتوب المختبر الاحتياطيّ إن تعطّل جهازك مثالٌ على:
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> النقل</li>
+      <li><span class="opt-letter">ب)</span> التجنّب</li>
+      <li><span class="opt-letter">ج)</span> القبول</li>
+      <li><span class="opt-letter">د)</span> تجاهل الخطر</li>
+    </ul></div>
+
+  <p class="dt-cap">ثانيًا · صح أم خطأ</p>
+  <div class="tf-item"><span>١. كلّ مشكلةٍ هي خطر.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٢. الخطأ الإملائيّ الصغير يمكن قبوله وإصلاحه بعد التسليم.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٣. يُكتب سجلّ المخاطر بعد انتهاء المشروع لتوثيق ما حدث.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٤. فتح ملف الـ zip وعدّ الملفّات قبل الإرسال يقلّل خطر التسليم الفارغ.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٥. الأفضل أن تُخفي عن المنسّق ما ينقص حتّى تصلحه وحدك.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٦. السجلّ الجيّد يصف مواقف لا أشخاصًا.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+
+  <p class="dt-cap">ثالثًا · سيناريو</p>
+  <div class="mcq-item"><span class="q-num">١.</span> اكتب سجلّ مخاطر من ثلاثة أسطر لفريقكم في مشروع «الكتاب يحچي»: الخطر، والاحتمال، والأثر، والإجراء.
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+  <div class="mcq-item"><span class="q-num">٢.</span> الساعة ١١ ليلًا، وعضوٌ في فريقك لم يرسل جزءه ولا يردّ، والتسليم الساعة ٨ صباحًا. ماذا تفعل الآن؟ وماذا كان يجب أن يكون في السجلّ؟
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+  <div class="mcq-item"><span class="q-num">٣.</span> اكتشفتَ أنّ ملفّ زميلٍ منسوخٌ حرفيًّا من فريقٍ آخر قبل التسليم بساعة. ما تصرّفك؟
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+
+  <p class="mini-note">نهاية محاضرة الأسبوع السادس · إعداد: د. أمير هادي ★</p>
   <div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
   <div class="footer-note">٦</div>
+<script>
+(function(){
+var box=document.getElementById('gp6-risks'),say=document.getElementById('gp6-say');
+box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
+ [].forEach.call(box.children,function(x){x.classList.remove('on');});b.classList.add('on');
+ ['hh','hl','ll','lh'].forEach(function(k){var c=document.getElementById('gp6-c-'+k),o=c.querySelector('.chipx');if(o)o.remove();});
+ var cell=document.getElementById('gp6-c-'+b.dataset.c),s=document.createElement('span');s.className='chipx';s.textContent=b.textContent;cell.appendChild(s);
+ say.innerHTML=b.dataset.t;};
+})();
+</script>
 </div>
 <!-- ============ END SLIDE 6 ============ -->
 
@@ -1724,6 +1921,27 @@ G('gp5-play').onclick=play;G('gp5-step').onclick=function(){clearInterval(timer)
   <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> عضوان عملا الصفحة نفسها، وصفحةٌ لم يأخذها أحد، والموعد بعد يومين.</p><p class="sol-why">يختار القائد النسخة الأفضل من الصفحة المكرّرة أو يدمج أفضل ما فيهما، ويكلّف أحد العضوين فورًا بالصفحة الناقصة، ويبلّغ المنسّق بالتغيير. <b>الدرس:</b> جدول توزيعٍ مكتوب ومشترك منذ اليوم الأوّل، فيه اسم مالكٍ واحد لكلّ صفحة.</p></div>
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> فريقٌ لم يسلّم فصله والموعد غدًا، وأنت المنسّق.</p><p class="sol-why">تتواصل مع القائد لتعرف السبب وما أُنجز، وتسلّم ما هو جاهز في موعده مع توضيح الناقص، وتبلّغ مدير المشروع بموعدٍ جديد واقعيّ للفصل المتأخّر. لا تؤخّر الكتاب كلّه بسبب فصلٍ واحد، ولا تُخفِ المشكلة.</p></div>
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> بلاغ: معادلة في ص ٦٠ خاطئة.</p><p class="sol-why">نتحقّق من الكتاب الأصليّ: إن كان الخطأ منّا نصحّحه ونعيد النشر ونسجّل التغيير، وإن كان النصّ مطابقًا للأصل نبقيه حرفيًّا ونضيف توضيحًا في «إضافة توضيحيّة». ثمّ نشكر صاحب البلاغ، فالتغذية الراجعة هي التي تحسّن المشروع.</p></div>
+
+
+    <div class="sol-week"><span class="sw-n">٦</span><span class="sw-t">حلول الأسبوع السادس — إدارة المخاطر</span></div>
+  <div class="sol-kind"><span>الاختيار من متعدد</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> أيّ العبارات الآتية تصف خطرًا لا مشكلة؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>وصل ملف الـ zip فارغًا إلى المنسّق</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>انقطع التيّار وضاع ملفّ لم يُحفظ</span></div><div class="sol-opt ok"><span class="so-k">ج)</span><span>قد يختفي أحد الأعضاء قبل التسليم</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>تأخّر الفريق عن موعد التسليم</span></div></div><p class="sol-why"><b>التعليل:</b> كلمة «قد» تعني أنّه لم يقع بعد، فنستطيع الاستعداد له. بقيّة الخيارات وقعت فعلًا، فهي مشكلات تحتاج حلًّا الآن.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> بأيّ خطرٍ يبدأ الفريق؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>احتمالٌ منخفض وأثرٌ منخفض</span></div><div class="sol-opt ok"><span class="so-k">ب)</span><span>احتمالٌ عالٍ وأثرٌ عالٍ</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>احتمالٌ عالٍ وأثرٌ منخفض</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>الخطر الذي ذُكر أوّلًا في الاجتماع</span></div></div><p class="sol-why"><b>التعليل:</b> الأولويّة = الاحتمال × الأثر، والمربّع الأحمر هو الأعلى في الاثنين. ترتيب الذِّكر في الاجتماع لا علاقة له بالخطورة.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> نسخةٌ احتياطيّة عند عضوين خوفًا من انقطاع الكهرباء:</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>تجنّب</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>نقل</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>قبول</span></div><div class="sol-opt ok"><span class="so-k">د)</span><span>تقليل</span></div></div><p class="sol-why"><b>التعليل:</b> لا نستطيع منع الانقطاع (فليس تجنّبًا)، ولم تتحمّله جهةٌ أخرى (فليس نقلًا)، لكنّنا قلّلنا أثره: إن انقطع التيّار عند عضو بقي الملفّ عند الآخر.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٤.</span> أيّ سطرٍ يصلح في سجلّ المخاطر؟</p><div class="sol-opts"><div class="sol-opt ok"><span class="so-k">أ)</span><span>«zip ناقص — متوسّط — عالٍ — نعدّ الملفّات قبل الإرسال»</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>«مشاكل ممكن تصير — نحاول»</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>«فلان كسول — عالٍ — عالٍ — نراقبه»</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>«كلّ شيء سيكون بخير»</span></div></div><p class="sol-why"><b>التعليل:</b> السطر الصحيح فيه خطرٌ محدّد وتقديرٌ وإجراءٌ يُنفَّذ. (ب) و(د) عامّان بلا إجراء، و(ج) يصف شخصًا لا موقفًا.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٥.</span> من الأرخص أن يكتشف الخطأ؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>المستخدم</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>المنسّق</span></div><div class="sol-opt ok"><span class="so-k">ج)</span><span>العضو نفسه</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>مدير المشروع</span></div></div><p class="sol-why"><b>التعليل:</b> «الأبكر أرخص»: العضو يصلح خطأه في دقائق، وكلّ مرحلةٍ بعده تضيف دمجًا وإعادة عمل، والأغلى أن يكتشفه المستخدم.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٦.</span> لابتوب المختبر الاحتياطيّ إن تعطّل جهازك:</p><div class="sol-opts"><div class="sol-opt ok"><span class="so-k">أ)</span><span>النقل</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>التجنّب</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>القبول</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>تجاهل الخطر</span></div></div><p class="sol-why"><b>التعليل:</b> جهةٌ أخرى (المختبر) تتحمّل جزءًا من الخطر بتوفير جهازٍ بديل، وهذا هو النقل.</p></div>
+  <div class="sol-kind"><span>صح أم خطأ</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> كلّ مشكلةٍ هي خطر. <b>(خطأ)</b></p><p class="sol-why"><b>التعليل:</b> المشكلة وقعت، والخطر لم يقع بعد. المشكلة خطرٌ تحقّق.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> الخطأ الإملائيّ الصغير يمكن قبوله وإصلاحه بعد التسليم. <b>(صح)</b></p><p class="sol-why"><b>التعليل:</b> أثره صغير، فنسجّله ونقبله ولا نصرف عليه وقت ليلة التسليم.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> يُكتب سجلّ المخاطر بعد انتهاء المشروع. <b>(خطأ)</b></p><p class="sol-why"><b>التعليل:</b> يُكتب قبل البدء ليستعدّ الفريق، ويُرجع إليه وقت المشاكل.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٤.</span> فتح الـ zip وعدّ الملفّات قبل الإرسال يقلّل خطر التسليم الفارغ. <b>(صح)</b></p><p class="sol-why"><b>التعليل:</b> هذا تطبيقٌ لقاعدة «لا تفترض، افحص»، ويكشف الملفّ الفارغ أو الناقص قبل أن يصل.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٥.</span> الأفضل أن تُخفي عن المنسّق ما ينقص. <b>(خطأ)</b></p><p class="sol-why"><b>التعليل:</b> «الصراحة تحميك»: إن اكتشفه المنسّق بنفسه خسرت الثقة والوقت معًا، وإن أخبرته مبكّرًا يستطيع أن يساعد أو يرتّب البديل.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٦.</span> السجلّ الجيّد يصف مواقف لا أشخاصًا. <b>(صح)</b></p><p class="sol-why"><b>التعليل:</b> «عضوٌ يختفي» موقفٌ نستعدّ له، أمّا «فلان كسول» فاتّهامٌ يفسد الفريق ولا يعطي إجراءً.</p></div>
+  <div class="sol-kind"><span>سيناريو</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> سجلّ مخاطر من ثلاثة أسطر.</p><p class="sol-why">مثال: «عضوٌ لا يسلّم صفحاته — عالٍ — عالٍ — موعدٌ داخليّ قبل التسليم بيومين + بديلٌ بالاسم» · «النصّ لا يطابق الكتاب الأصليّ — متوسّط — عالٍ — كلّ عضوٍ يقارن صفحته بالأصل قبل التسليم» · «الصفحة تتعطّل في الهاتف — متوسّط — عالٍ — نجرّب كلّ صفحةٍ على هاتفين».</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> عضوٌ لم يرسل جزءه الساعة ١١ ليلًا.</p><p class="sol-why"><b>الآن:</b> تحاول التواصل معه مرّةً أخرى، ثمّ توزّع جزءه على البديل المتّفق عليه أو تعمل أنت الأهمّ منه، وتبلّغ المنسّق بصراحة بما ينقص قبل الموعد. <b>في السجلّ كان يجب:</b> «عضوٌ يختفي — عالٍ — عالٍ — موعدٌ داخليّ قبل التسليم بيوم + بديلٌ محدّد».</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> ملفّ زميلٍ منسوخ من فريقٍ آخر قبل التسليم بساعة.</p><p class="sol-why">لا تسلّمه (تجنّب)، وتخبر زميلك والمنسّق بصراحة، وتسلّم ما هو أصيلٌ وجاهز مع توضيح الجزء الناقص وموعدٍ لإكماله. التسليم بملفٍّ منسوخ يضرّ الفريق كلّه حين يُكتشف بالمقارنة.</p></div>
 
   <div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
 </div>
