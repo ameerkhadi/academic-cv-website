@@ -1675,13 +1675,260 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
 <!-- ============ END SLIDE 6 ============ -->
 
 <!-- ============ SLIDE 7 : الأسبوع السابع ============ -->
-<div id="slide-7" class="slide content-slide">
+<div id="slide-7" class="slide content-slide rich-slide">
+<style>
+.gp7-obj{background:var(--card);border:1.5px dashed var(--line);border-radius:14px;padding:10px 16px;margin:12px 0}
+.gp7-two{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.gp7-two>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.gp7-two .in{border-inline-start:5px solid #16a34a}.gp7-two .out{border-inline-start:5px solid #dc2626}
+@media (max-width:760px){.gp7-two{grid-template-columns:1fr}}
+.gp7-tree{display:flex;flex-direction:column;align-items:center;gap:8px;margin:12px 0}
+.gp7-tree .lvl{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.gp7-tree .nd{border-radius:10px;padding:6px 12px;font-weight:700;border:2px solid var(--line);background:var(--card);text-align:center;font-size:calc(14.5px * var(--fs))}
+.gp7-tree .root{background:#1e3a8a;color:#fff;border-color:#1e3a8a}.gp7-tree .dl{background:#dbeafe;color:#1e3a8a;border-color:#60a5fa}
+.gp7-tree .tk{font-weight:400}.gp7-tree .arrow{color:var(--muted,#777)}
+.gp7-calc{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:10px 0}
+.gp7-calc label{display:flex;flex-direction:column;font-size:calc(14px * var(--fs));gap:3px}
+.gp7-calc input{width:80px;font:inherit;padding:5px 8px;border-radius:8px;border:1.5px solid var(--line);background:var(--paper,#fff);color:var(--ink)}
+.gp7-calc output{font-weight:800;color:var(--blue);font-size:calc(18px * var(--fs))}
+.gp7-net{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin:12px 0;justify-content:center}
+.gp7-net .t{border:2px solid var(--line);border-radius:10px;padding:6px 10px;background:var(--card);text-align:center;min-width:86px;font-weight:700}
+.gp7-net .t small{display:block;font-weight:400}
+.gp7-net .t.crit{border-color:#dc2626;background:#fee2e2;color:#7f1d1d}
+.gp7-net .par{display:flex;flex-direction:column;gap:6px}
+.gp7-net .ar{font-weight:800;color:var(--muted,#777)}
+.gp7-ctl{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.gp7-ctl button{font:inherit;font-weight:700;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:5px 12px;cursor:pointer}
+.gp7-say{background:var(--card);border-inline-start:5px solid var(--orange);border-radius:10px;padding:8px 12px;min-height:3em}
+.gp7-gantt{display:grid;grid-template-columns:110px repeat(10,1fr);gap:3px;margin:12px 0;font-size:calc(13.5px * var(--fs));overflow-x:auto;min-width:0}
+.gp7-gantt .h{text-align:center;color:var(--muted,#777)}
+.gp7-gantt .lbl{font-weight:700;white-space:nowrap}
+.gp7-gantt .bar{border-radius:6px;background:#93c5fd;height:22px}.gp7-gantt .bar.crit{background:#ef4444}.gp7-gantt .bar.buf{background:repeating-linear-gradient(45deg,#fde68a,#fde68a 6px,#fcd34d 6px,#fcd34d 12px)}
+.gp7-kan{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.gp7-kan>div{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:8px;min-width:0}
+.gp7-kan b{display:block;text-align:center;margin-bottom:6px}
+.gp7-kan span{display:block;background:#fff7d6;color:#3b2f00;border-radius:6px;padding:4px 6px;margin:4px 0;font-size:calc(13.5px * var(--fs))}
+.gp7-kan .wip{outline:2px dashed #f59e0b}
+@media (max-width:620px){.gp7-kan{grid-template-columns:1fr}}
+.gp7-act{background:var(--card);border:2px solid var(--blue);border-radius:16px;padding:12px 16px;margin:14px 0}
+.gp7-act h4{margin:0 0 6px;color:var(--blue);font-size:calc(18px * var(--fs))}
+.gp7-act a.btn{display:inline-block;background:#1e1b4b;color:#fff;border-radius:10px;padding:8px 16px;font-weight:700;text-decoration:none;margin-top:6px}
+.gp7-prompt{background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:10px 14px;margin:8px 0;line-height:1.9}
+</style>
+
   <span class="chip">الأسبوع السابع</span>
-  <div class="coming-soon">
-    <svg class="big-icon" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="none" stroke="currentColor" stroke-width="3" filter="url(#sketchy)"/><path d="M20 11 V21 L27 25" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>
-    <p class="cs-title">تنزل لاحقاً</p>
-    <p class="cs-sub">محتوى هذا الأسبوع سيُضاف قريباً.</p>
+  <h2 class="page-title">من الفكرة إلى الجدول: كيف نخطّط مشروعنا؟</h2>
+  <svg class="page-underline" viewBox="0 0 320 30" preserveAspectRatio="none"><path d="M5 8 Q80 0 160 8 T315 8" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" filter="url(#sketchy)"/></svg>
+
+  <p class="lead-paragraph">شكّلنا الفريق في الأسبوع الأوّل، ثمّ انتقلنا مباشرةً إلى التنفيذ: التطبيق (٣)، والنموذج (٤)، والكتاب (٥). وفي الأسبوع السادس رأينا النتيجة: كلّ شيءٍ يحدث في الليلة الأخيرة. الحلقة المفقودة هي <b>التخطيط</b>: أن تعرف <b>ماذا</b> نعمل، و<b>مَن</b> يعمله، و<b>متى</b>، و<b>ما الذي ينتظر ماذا</b>. ثمّ نطبّق ذلك في نشاط <b>«أسبوع الإطلاق»</b>.</p>
+
+  <div class="gp7-obj"><b>بعد هذه المحاضرة ستستطيع أن:</b>
+    <ul>
+      <li>تكتب <b>بيان نطاق</b> يحدّد ما داخل المشروع وما خارجه.</li>
+      <li>تقسّم المشروع إلى <b>مهامّ</b> صغيرةٍ قابلة للفحص (<span class="ltr-inline">WBS</span>).</li>
+      <li>تقدّر مدّة المهمّة <b>بثلاث قيم</b>.</li>
+      <li>تجد <b>المسار الحرج</b> و<b>الفائض الزمنيّ</b>، وتعرف أين يذهب جهد الفريق.</li>
+      <li>تقرأ <b>مخطّط غانت</b> ولوحة <b>كانبان</b>، وتضع <b>احتياطيًّا</b> واحدًا في مكانه.</li>
+      <li>تستعمل كلود في التخطيط <b>وتفحص</b> ما يقدّمه.</li>
+    </ul>
   </div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>📖 مصطلحات تحتاجها أوّلًا</span></div>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>المصطلح</th><th>المعنى</th><th>مثال من مشروعنا</th></tr>
+    <tr><td>النطاق <span class="ltr-inline">(Scope)</span></td><td>حدود المشروع: ما نسلّمه، وما يدخل وما لا يدخل</td><td>نموذج Wokwi + تطبيق + عرض؛ بلا رسائل SMS</td></tr>
+    <tr><td>المُخرَج <span class="ltr-inline">(Deliverable)</span></td><td>شيءٌ ملموس نسلّمه ويمكن فحصه</td><td>ملف التطبيق على الهاتف</td></tr>
+    <tr><td>هيكل تقسيم العمل <span class="ltr-inline">(WBS)</span></td><td>شجرةٌ تقسّم المشروع إلى مُخرَجات ثمّ إلى مهامّ</td><td>المشروع ← التطبيق ← «شاشة القراءات»</td></tr>
+    <tr><td>المهمّة <span class="ltr-inline">(Task)</span></td><td>عملٌ واحد ينتهي بمُخرَجٍ يُفحص، في يومين أو أقلّ، ولشخصٍ واحد</td><td>«كود الحسّاس واختباره على Wokwi»</td></tr>
+    <tr><td>التقدير بثلاث قيم <span class="ltr-inline">(PERT)</span></td><td>(المتفائل + ٤ × الأغلب + المتشائم) ÷ ٦</td><td>١، ٢، ٦ ← ٢٫٥ يوم</td></tr>
+    <tr><td>الاعتماديّة <span class="ltr-inline">(Dependency)</span></td><td>مهمّةٌ لا تبدأ قبل انتهاء أخرى</td><td>«الربط» ينتظر الحسّاس والتطبيق</td></tr>
+    <tr><td>المسار الحرج <span class="ltr-inline">(Critical Path)</span></td><td>أطول طريقٍ من أوّل مهمّةٍ إلى آخرها؛ طوله = أقلّ مدّةٍ للمشروع</td><td>التصميم ← التطبيق ← الربط ← العرض</td></tr>
+    <tr><td>الفائض الزمنيّ <span class="ltr-inline">(Float)</span></td><td>كم تتأخّر مهمّةٌ دون أن يتأخّر المشروع</td><td>الحسّاس: يوم واحد</td></tr>
+    <tr><td>المعلَم <span class="ltr-inline">(Milestone)</span></td><td>نقطة فحصٍ في منتصف الطريق، بلا مدّة</td><td>«الحسّاس يقرأ قيمةً صحيحة» في اليوم ٤</td></tr>
+    <tr><td>مخطّط غانت <span class="ltr-inline">(Gantt)</span></td><td>أشرطةٌ على محور الأيام تُظهر متى تبدأ كلّ مهمّةٍ وتنتهي</td><td>الشكل في القسم ٥</td></tr>
+    <tr><td>كانبان <span class="ltr-inline">(Kanban)</span></td><td>لوحة أعمدة: للعمل / قيد العمل / تمّ، مع حدٍّ لـ«قيد العمل»</td><td>مهمّة أو اثنتان لكلّ عضو</td></tr>
+    <tr><td>زحف النطاق <span class="ltr-inline">(Scope Creep)</span></td><td>إضافاتٌ صغيرة بلا حساب حتّى يغرق المشروع</td><td>«وأضيفوا SMS، وتقريرًا أسبوعيًّا، و…»</td></tr>
+    <tr><td>الاحتياطيّ <span class="ltr-inline">(Buffer)</span></td><td>وقتٌ مشترك قبل الموعد يمتصّ التأخير</td><td>يومٌ واحد قبل يوم العرض</td></tr>
+  </table></div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>١ · لماذا نخطّط؟</span></div>
+  <p>في «مختبر التفكيك» وصل ملفٌّ فارغ، وتكرّر جهازٌ عند طالبين، وسُلّم عملٌ متأخّرًا. لم تكن المشكلة في المهارة؛ كانت في أنّ أحدًا لم يكتب <b>من يعمل ماذا ومتى</b>، ولم يفحص شيئًا في منتصف الطريق.</p>
+  <div class="takeaway">الخطّة ليست ورقةً تُكتب وتُنسى. هي أربعة أسئلة: <b>ماذا؟ مَن؟ متى؟ وما الذي ينتظر ماذا؟</b> وتُراجَع كلّ يوم.</div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٢ · النطاق: حدود المشروع</span></div>
+  <p><b>بيان النطاق</b> فقرةٌ قصيرة تكتبونها قبل أيّ توزيع: ما نسلّمه بالضبط، وما يدخل، وما لا يدخل. وهو الذي يحميكم حين تأتي «فكرةٌ رائعة» في منتصف الطريق.</p>
+  <div class="gp7-two">
+    <div class="in"><b>✅ داخل النطاق</b>نموذج ريٍّ ذكيّ على Wokwi · تطبيق هاتف يعرض القراءات · عرض ٥ دقائق</div>
+    <div class="out"><b>⛔ خارج النطاق</b>رسائل SMS · تسجيل دخول للمستخدمين · شراء قطعٍ حقيقيّة</div>
+  </div>
+  <div class="oops">⚠ <b>زحف النطاق:</b> كلّ إضافةٍ تبدو صغيرة، ومجموعها يُغرق المشروع. عاملوا كلّ إضافةٍ على أنّها <b>طلب تغيير</b>: قدّروا أثرها على الجدول، ثمّ اقبلوها مقابل تمديدٍ أو حذف شيءٍ آخر، أو أجّلوها للنسخة القادمة.</div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٣ · هيكل تقسيم العمل (WBS)</span></div>
+  <p>نقسّم المشروع إلى مُخرَجات، ثمّ نقسّم كلّ مُخرَجٍ إلى مهامّ، حتّى تصبح كلّ مهمّة: <b>فعلًا</b> ينتهي بـ<b>مُخرَجٍ يُفحص</b>، في <b>يومين أو أقلّ</b>، ولها <b>شخصٌ واحد</b>.</p>
+  <div class="gp7-tree">
+    <div class="lvl"><div class="nd root">مشروع الريّ الذكيّ</div></div>
+    <div class="arrow">▼</div>
+    <div class="lvl"><div class="nd dl">النموذج على Wokwi</div><div class="nd dl">تطبيق الهاتف</div><div class="nd dl">العرض</div></div>
+    <div class="arrow">▼</div>
+    <div class="lvl">
+      <div class="nd tk">كود الحسّاس واختباره</div><div class="nd tk">منطق المضخّة والجرس</div>
+      <div class="nd tk">شاشة القراءات</div><div class="nd tk">ربط التطبيق بالقراءات</div>
+      <div class="nd tk">شرائح العرض</div><div class="nd tk">تجربة العرض ٥ دقائق</div>
+    </div>
+  </div>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>صياغةٌ ضعيفة</th><th>لماذا؟</th><th>صياغةٌ جيّدة</th></tr>
+    <tr><td>«سوِّ المشروع»</td><td>هذا المشروع كلّه</td><td>«كود الحسّاس واختباره على Wokwi»</td></tr>
+    <tr><td>«اشتغل على التطبيق»</td><td>لا نهاية واضحة</td><td>«شاشة القراءات تعرض آخر ١٠ قيم»</td></tr>
+    <tr><td>«حسّن الجودة»</td><td>لا تُفحص</td><td>«جرّب الصفحة على ثلاثة هواتف وسجّل الأخطاء»</td></tr>
+  </table></div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٤ · التقدير بثلاث قيم</span></div>
+  <p>اسأل صاحب المهمّة ثلاثة أسئلة بدل سؤالٍ واحد: إن سار كلّ شيءٍ جيّدًا (<b>المتفائل</b>)، وما يحدث غالبًا (<b>الأغلب</b>)، وإن تعقّد كلّ شيء (<b>المتشائم</b>).</p>
+  <p style="text-align:center;font-weight:800">المدّة = (المتفائل + ٤ × الأغلب + المتشائم) ÷ ٦</p>
+  <div class="gp7-calc" id="gp7calc">
+    <label>المتفائل <input id="gp7o" type="number" min="0" step="0.5" value="1" aria-label="المتفائل"></label>
+    <label>الأغلب <input id="gp7m" type="number" min="0" step="0.5" value="2" aria-label="الأغلب"></label>
+    <label>المتشائم <input id="gp7p" type="number" min="0" step="0.5" value="6" aria-label="المتشائم"></label>
+    <div>التقدير: <output id="gp7e">٢٫٥ يوم</output></div>
+  </div>
+  <p class="mini-note">جرّب: غيّر «المتشائم» إلى ١٢ ولاحظ كيف يرتفع التقدير، مع أنّ «الأغلب» لم يتغيّر.</p>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٥ · الاعتماديّة والمسار الحرج</span></div>
+  <p>بعض المهامّ لا تبدأ قبل أن تنتهي غيرها. نرسمها شبكة، ثمّ نبحث عن <b>أطول طريق</b>: هذا هو المسار الحرج، وطوله أقلّ مدّةٍ ممكنةٍ للمشروع. المهامّ المتوازية نحسب <b>أطولها فقط</b>، لا مجموعها.</p>
+  <div class="gp7-net" id="gp7net">
+    <div class="t crit">التصميم<small id="gp7dA">يومان</small></div><span class="ar">←</span>
+    <div class="par"><div class="t" id="gp7B">كود الحسّاس<small id="gp7dB">٣ أيام</small></div><div class="t crit" id="gp7C">التطبيق<small id="gp7dC">٤ أيام</small></div></div><span class="ar">←</span>
+    <div class="t crit">الربط<small>يومان</small></div><span class="ar">←</span>
+    <div class="t crit">العرض<small>يوم واحد</small></div>
+  </div>
+  <div class="gp7-ctl"><button type="button" data-d="B">أخّر الحسّاس يومًا</button><button type="button" data-d="C">أخّر التطبيق يومًا</button><button type="button" data-d="0">↺ من جديد</button></div>
+  <div class="gp7-say" id="gp7say">المسار الحرج (بالأحمر): التصميم ← التطبيق ← الربط ← العرض = ٢ + ٤ + ٢ + ١ = <b>٩ أيام</b>. وللحسّاس <b>فائضٌ زمنيّ يوم</b> (٤ − ٣).</div>
+  <div class="takeaway">أيّ يوم تأخيرٍ على المسار الحرج يؤخّر التسليم يومًا. لذلك يذهب جهد الفريق أوّلًا إلى مهامّ المسار الحرج، والمهامّ ذات الفائض تنتظر.</div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٦ · مخطّط غانت: الخطّة على محور الأيام</span></div>
+  <p>المخطّط نفسه على عشرة أيام: الأحمر على المسار الحرج، والأزرق له فائض، والأصفر المخطّط هو <b>الاحتياطيّ</b> قبل يوم العرض.</p>
+  <div class="gp7-gantt" role="img" aria-label="مخطط غانت لعشرة أيام">
+    <div></div><div class="h">١</div><div class="h">٢</div><div class="h">٣</div><div class="h">٤</div><div class="h">٥</div><div class="h">٦</div><div class="h">٧</div><div class="h">٨</div><div class="h">٩</div><div class="h">١٠</div>
+    <div class="lbl">التصميم</div><div class="bar crit" style="grid-column:2 / span 2"></div><div style="grid-column:4 / span 8"></div>
+    <div class="lbl">كود الحسّاس</div><div style="grid-column:2 / span 2"></div><div class="bar" style="grid-column:4 / span 3"></div><div style="grid-column:7 / span 5"></div>
+    <div class="lbl">التطبيق</div><div style="grid-column:2 / span 2"></div><div class="bar crit" style="grid-column:4 / span 4"></div><div style="grid-column:8 / span 4"></div>
+    <div class="lbl">الربط</div><div style="grid-column:2 / span 6"></div><div class="bar crit" style="grid-column:8 / span 2"></div><div style="grid-column:10 / span 2"></div>
+    <div class="lbl">العرض</div><div style="grid-column:2 / span 8"></div><div class="bar crit" style="grid-column:10 / span 1"></div><div style="grid-column:11 / span 1"></div>
+    <div class="lbl">احتياطيّ</div><div style="grid-column:2 / span 9"></div><div class="bar buf" style="grid-column:11 / span 1"></div>
+  </div>
+  <p class="mini-note">لاحظ: الحسّاس ينتهي في اليوم ٥، والربط لا يبدأ إلّا في اليوم ٧ بعد انتهاء التطبيق؛ اليوم ٦ هو فائض الحسّاس.</p>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٧ · المعالِم وكانبان: أن نعرف أين نحن كلّ يوم</span></div>
+  <p><b>المعلَم</b> نقطة فحصٍ صغيرة في منتصف الطريق: «الحسّاس يقرأ قيمةً واحدة صحيحة في اليوم ٤». يكشف المشكلة وهي صغيرة. و«أسلّم كلّ شيءٍ في الآخر» خطر، لأنّ <b>العمل يتمدّد حتّى يملأ الوقت المتاح</b> (قانون باركنسون)، وأغلبنا يبدأ في اللحظة الأخيرة.</p>
+  <div class="gp7-kan" role="img" aria-label="لوحة كانبان">
+    <div><b>📋 للعمل</b><span>شرائح العرض</span><span>دليل الاستعمال</span></div>
+    <div class="wip"><b>⚙️ قيد العمل (حدّ: ٢)</b><span>التطبيق: شاشة القراءات</span><span>منطق المضخّة</span></div>
+    <div><b>✅ تمّ</b><span>التصميم</span><span>كود الحسّاس</span></div>
+  </div>
+  <p>القاعدة الذهبيّة في كانبان: <b>حدٌّ أقصى لـ«قيد العمل»</b>، مهمّةٌ أو اثنتان لكلّ عضو. أنهِ قبل أن تبدأ.</p>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٨ · الاحتياطيّ، وتقرير الحالة، واجتماع الوقوف</span></div>
+  <div class="dt-wrap"><table class="dt">
+    <tr><th>الأداة</th><th>الطريقة الصحيحة</th><th>الخطأ الشائع</th></tr>
+    <tr><td><b>الاحتياطيّ</b></td><td>واحدٌ للمشروع كلّه، قبل موعد التسليم</td><td>زيادة كلّ مهمّةٍ ٥٠٪، فيُستهلك الاحتياط بلا أن نشعر</td></tr>
+    <tr><td><b>تقرير الحالة</b></td><td>الحقيقة مبكرًا: «٣٥٪ بدل ٥٠٪» + خطّة تعويض</td><td>«ماشين حسب الخطّة» حتّى يوم التسليم</td></tr>
+    <tr><td><b>اجتماع الوقوف</b> (١٠ دقائق)</td><td>ماذا أنهيتُ أمس؟ ماذا سأعمل اليوم؟ <b>ما الذي يوقفني؟</b></td><td>ساعةٌ من التفاصيل، أو أوامر من القائد فقط</td></tr>
+  </table></div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>٩ · كلود في التخطيط: سريع، لكن افحصه</span></div>
+  <p>يحوّل كلود قائمة المهامّ إلى مخطّط غانت أو إلى <b>تطبيق خطّةٍ على الهاتف</b> في ثوانٍ (كما بنينا التطبيقات في الأسبوع الثالث). مثال أمر:</p>
+  <div class="gp7-prompt">«هذه مهامّ فريقنا مع المدّة وصاحب كلّ مهمّة والمهمّة التي تنتظرها (مرفق جدول). ابنِ تطبيق HTML واحدًا يعمل على الهاتف بلا إنترنت: مخطّط غانت على عشرة أيام، والمسار الحرج بالأحمر، ولوحة كانبان أضغط فيها لنقل المهمّة. <b>لا تغيّر أيّ مدّةٍ ولا أيّ اعتماديّة</b>، واعرض عليّ جدول الاعتماديّات قبل البناء.»</div>
+  <div class="oops">⚠ <b>ما نفحصه دائمًا:</b> (١) لا تبدأ مهمّةٌ قبل المهمّة التي تنتظرها. (٢) احسب المسار الحرج بنفسك: كلود قد يأخذ الفرع الأقصر أو ينسى مهمّةً في الآخر. (٣) سؤال «متأكّد؟» ليس فحصًا؛ الفحص أن تحسب أو تقارن بالجدول.</div>
+
+  <div class="gp7-act">
+    <h4>📅 نشاط الأسبوع: «أسبوع الإطلاق»</h4>
+    <p style="margin:0">أنت <b>قائد فريق</b>، وأمامكم <b>عشرة أيام</b> قبل «يوم العرض». تمرّ بـ <b>١٦ قرارًا</b>: النطاق، وتقسيم العمل، والتقدير، والمسار الحرج، وكانبان، وطلب تغيير، وعضوٌ مريض، وكلود يخطئ في الحساب. ثمّ تحدّياتٌ سريعة حتّى ينتهي الوقت. الدرجة نصفها من أوّل محاولة في القرارات ونصفها من التحدّيات، والتحدّي الخاطئ ينقص نصف نقطة، فلا تخمّن. عدّادا <b>الجدول</b> و<b>الثقة</b> في الأعلى يبيّنان أثر قراراتك. (الأشخاص والأحداث محاكاة.)</p>
+    <p class="mini-note" style="margin:6px 0 0">يُفتح النشاط في المحاضرة برمز بطاقتك ورمز النشاط الذي يعطيه المدرّس.</p>
+    <a class="btn" href="https://ameer.itbabylon.org/gp-night/" target="_blank" rel="noopener">📅 افتح «أسبوع الإطلاق» ↗</a>
+  </div>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>📝 أسئلة المراجعة</span></div>
+  <p class="dt-cap">أوّلًا · الاختيار من متعدد</p>
+  <div class="mcq-item"><span class="q-num">١.</span> أيّ مما يأتي يحدّده <b>بيان النطاق</b>؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> أسماء أعضاء الفريق وأدوارهم</li>
+      <li><span class="opt-letter">ب)</span> ما داخل المشروع وما خارجه وما نسلّمه بالضبط</li>
+      <li><span class="opt-letter">ج)</span> مدّة كلّ مهمّةٍ بالأيام</li>
+      <li><span class="opt-letter">د)</span> الأخطار المتوقّعة وطرق التعامل معها</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٢.</span> أيّ صياغةٍ تصلح <b>مهمّةً</b> في هيكل تقسيم العمل؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> «اشتغل على التطبيق»</li>
+      <li><span class="opt-letter">ب)</span> «سوِّ المشروع»</li>
+      <li><span class="opt-letter">ج)</span> «حسّن الجودة»</li>
+      <li><span class="opt-letter">د)</span> «كود الحسّاس واختباره على Wokwi»</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٣.</span> متفائل ١، والأغلب ٢، ومتشائم ٦ أيام. التقدير بثلاث قيم:
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> يومان ونصف</li>
+      <li><span class="opt-letter">ب)</span> يومان</li>
+      <li><span class="opt-letter">ج)</span> ٣ أيام</li>
+      <li><span class="opt-letter">د)</span> ٦ أيام</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٤.</span> التصميم (٢) ← الحسّاس (٣) والتطبيق (٤) معًا ← الربط (٢) ← العرض (١). أقلّ مدّةٍ للمشروع:
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> ١٢ يومًا</li>
+      <li><span class="opt-letter">ب)</span> ٨ أيام</li>
+      <li><span class="opt-letter">ج)</span> ٩ أيام</li>
+      <li><span class="opt-letter">د)</span> ٧ أيام</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٥.</span> في السؤال السابق، تأخّر الحسّاس يومًا واحدًا. ما أثر ذلك على موعد التسليم؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> يتأخّر يومًا</li>
+      <li><span class="opt-letter">ب)</span> لا يتأخّر، فللحسّاس فائضٌ زمنيّ يوم</li>
+      <li><span class="opt-letter">ج)</span> يتأخّر ثلاثة أيام</li>
+      <li><span class="opt-letter">د)</span> يتأخّر نصف يوم</li>
+    </ul></div>
+  <div class="mcq-item"><span class="q-num">٦.</span> طلبت لجنة العرض ميزةً إضافيّة في منتصف المشروع. ما التصرّف الصحيح؟
+    <ul class="mcq-options">
+      <li><span class="opt-letter">أ)</span> الموافقة فورًا لإرضاء اللجنة</li>
+      <li><span class="opt-letter">ب)</span> الرفض دون نقاش</li>
+      <li><span class="opt-letter">ج)</span> تقدير أثرها على الجدول ثمّ القبول بتمديدٍ أو بحذف شيءٍ آخر</li>
+      <li><span class="opt-letter">د)</span> إضافتها سرًّا ليلًا دون إخبار أحد</li>
+    </ul></div>
+
+  <p class="dt-cap">ثانيًا · صح أم خطأ</p>
+  <div class="tf-item"><span>١. نجمع مُدد المهامّ المتوازية لنحصل على مدّة المشروع.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٢. أيّ يوم تأخيرٍ على المسار الحرج يؤخّر التسليم يومًا.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٣. الأفضل أن نزيد كلّ مهمّةٍ ٥٠٪ احتياطًا.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٤. إذا رسم كلود مخطّط غانت فهو صحيحٌ ولا يحتاج فحصًا.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٥. عمود «قيد العمل» في كانبان له حدٌّ أقصى، ولا نبدأ مهمّةً جديدة قبل إنهاء التي بين أيدينا.</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+  <div class="tf-item"><span>٦. تقرير الحالة الصادق مبكرًا («٣٥٪ بدل ٥٠٪») أفضل من «ماشين حسب الخطّة».</span> <span class="tf-boxes"><span><span class="box"></span> صح</span><span><span class="box"></span> خطأ</span></span></div>
+
+  <p class="dt-cap">ثالثًا · سيناريو</p>
+  <div class="mcq-item"><span class="q-num">١.</span> فريقكم يبني «تطبيق دليل الكلّيّة» في أسبوعين. اكتب: (أ) بيان نطاقٍ في ثلاثة أسطر، (ب) خمس مهامّ تصلح لهيكل تقسيم العمل.
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+  <div class="mcq-item"><span class="q-num">٢.</span> الشبكة: جمع البيانات (٢) ← التحليل (٣) والرسوم (٢) معًا ← التقرير (٢). (أ) ما المسار الحرج ومدّة المشروع؟ (ب) ما فائض «الرسوم»؟ (ج) مرض صاحب «التحليل» يومًا، فما أثر ذلك؟
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+  <div class="mcq-item"><span class="q-num">٣.</span> في اليوم الخامس من عشرة أيام: المخطّط ٥٠٪ والمنجز ٣٥٪، وعضوٌ فتح خمس مهامّ ولم يُنهِ أيًّا منها، والمنسّق يطلب تقرير الحالة. ماذا تفعل كقائد؟
+    <span class="blank-line"></span><span class="blank-line"></span><span class="blank-line"></span></div>
+  <p class="mini-note">الحلول والتعليل في تبويب «حلول أسئلة المراجعة».</p>
+
+<script>
+(function(){
+  var AR=function(n){return String(n).replace(/\d/g,function(d){return '٠١٢٣٤٥٦٧٨٩'[d];}).replace('.', '٫');};
+  var G=function(id){return document.getElementById(id);};
+  function calc(){var o=+G('gp7o').value||0,m=+G('gp7m').value||0,p=+G('gp7p').value||0,e=Math.round((o+4*m+p)/6*10)/10;G('gp7e').textContent=AR(e)+' يوم';}
+  ['gp7o','gp7m','gp7p'].forEach(function(id){G(id).addEventListener('input',calc);});
+  var d={B:3,C:4};
+  function draw(msg){var len=2+Math.max(d.B,d.C)+2+1;
+    G('gp7dB').textContent=AR(d.B)+' أيام';G('gp7dC').textContent=AR(d.C)+' أيام';
+    G('gp7B').classList.toggle('crit',d.B>=d.C);G('gp7C').classList.toggle('crit',d.C>=d.B);
+    var f=Math.abs(d.C-d.B),who=d.B<d.C?'للحسّاس':d.C<d.B?'للتطبيق':null;
+    G('gp7say').innerHTML=(msg?msg+' ':'')+'مدّة المشروع الآن: <b>'+AR(len)+' أيام</b>. '+(who?'الفائض الزمنيّ '+who+': <b>'+AR(f)+'</b>.':'الفرعان متساويان، فكلاهما على المسار الحرج، ولا فائض لأيٍّ منهما.');}
+  [].forEach.call(document.querySelectorAll('#slide-7 .gp7-ctl button'),function(b){b.onclick=function(){
+    var k=b.dataset.d;if(k==='0'){d={B:3,C:4};draw('');return;}
+    var before=2+Math.max(d.B,d.C)+3;d[k]++;var after=2+Math.max(d.B,d.C)+3;
+    draw(after>before?'⚠ تأخّر المشروع يومًا، لأنّ المهمّة على المسار الحرج.':'✓ لم يتأخّر المشروع: التأخير ضمن الفائض.');};});
+})();
+</script>
+
   <div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
   <div class="footer-note">٧</div>
 </div>
@@ -1942,6 +2189,27 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
   <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> سجلّ مخاطر من ثلاثة أسطر.</p><p class="sol-why">مثال: «عضوٌ لا يسلّم صفحاته — عالٍ — عالٍ — موعدٌ داخليّ قبل التسليم بيومين + بديلٌ بالاسم» · «النصّ لا يطابق الكتاب الأصليّ — متوسّط — عالٍ — كلّ عضوٍ يقارن صفحته بالأصل قبل التسليم» · «الصفحة تتعطّل في الهاتف — متوسّط — عالٍ — نجرّب كلّ صفحةٍ على هاتفين».</p></div>
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> عضوٌ لم يرسل جزءه الساعة ١١ ليلًا.</p><p class="sol-why"><b>الآن:</b> تحاول التواصل معه مرّةً أخرى، ثمّ توزّع جزءه على البديل المتّفق عليه أو تعمل أنت الأهمّ منه، وتبلّغ المنسّق بصراحة بما ينقص قبل الموعد. <b>في السجلّ كان يجب:</b> «عضوٌ يختفي — عالٍ — عالٍ — موعدٌ داخليّ قبل التسليم بيوم + بديلٌ محدّد».</p></div>
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> ملفّ زميلٍ منسوخ من فريقٍ آخر قبل التسليم بساعة.</p><p class="sol-why">لا تسلّمه (تجنّب)، وتخبر زميلك والمنسّق بصراحة، وتسلّم ما هو أصيلٌ وجاهز مع توضيح الجزء الناقص وموعدٍ لإكماله. التسليم بملفٍّ منسوخ يضرّ الفريق كلّه حين يُكتشف بالمقارنة.</p></div>
+
+  
+    <div class="sol-week"><span class="sw-n">٧</span><span class="sw-t">حلول الأسبوع السابع — تخطيط المشروع</span></div>
+  <div class="sol-kind"><span>الاختيار من متعدد</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> أيّ مما يأتي يحدّده بيان النطاق؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>أسماء أعضاء الفريق وأدوارهم</span></div><div class="sol-opt ok"><span class="so-k">ب)</span><span>ما داخل المشروع وما خارجه وما نسلّمه بالضبط</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>مدّة كلّ مهمّةٍ بالأيام</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>الأخطار المتوقّعة وطرق التعامل معها</span></div></div><p class="sol-why"><b>التعليل:</b> النطاق هو حدود المشروع: المُخرَجات، وما يدخل وما لا يدخل. الأدوار من الميثاق (الأسبوع ١)، والمُدد من التقدير، والأخطار من سجلّ المخاطر (الأسبوع ٦).</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> أيّ صياغةٍ تصلح مهمّةً في هيكل تقسيم العمل؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>«اشتغل على التطبيق»</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>«سوِّ المشروع»</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>«حسّن الجودة»</span></div><div class="sol-opt ok"><span class="so-k">د)</span><span>«كود الحسّاس واختباره على Wokwi»</span></div></div><p class="sol-why"><b>التعليل:</b> المهمّة الجيّدة فعلٌ ينتهي بمُخرَجٍ يُفحص، في يومين أو أقلّ، ولها شخصٌ واحد. «اشتغل على» و«حسّن» لا نهاية لهما، و«سوِّ المشروع» هو المشروع كلّه.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> متفائل ١، والأغلب ٢، ومتشائم ٦ أيام. التقدير بثلاث قيم:</p><div class="sol-opts"><div class="sol-opt ok"><span class="so-k">أ)</span><span>يومان ونصف</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>يومان</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>٣ أيام</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>٦ أيام</span></div></div><p class="sol-why"><b>التعليل:</b> (١ + ٤×٢ + ٦) ÷ ٦ = ١٥ ÷ ٦ = ٢٫٥. «الأغلب» يأخذ الوزن الأكبر، والمتشائم يرفع التقدير قليلًا. و«ب» تتجاهل احتمال الخلل، و«ج» متوسّطٌ بسيطٌ بلا أوزان.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٤.</span> التصميم (٢) ← الحسّاس (٣) والتطبيق (٤) معًا ← الربط (٢) ← العرض (١). أقلّ مدّةٍ للمشروع:</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>١٢ يومًا</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>٨ أيام</span></div><div class="sol-opt ok"><span class="so-k">ج)</span><span>٩ أيام</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>٧ أيام</span></div></div><p class="sol-why"><b>التعليل:</b> ٢ + أطول الفرعين (٤) + ٢ + ١ = ٩. و«أ» جمعت المهامّ كلّها مع أنّ الفرعين متوازيان، و«ب» أخذت الفرع الأقصر.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٥.</span> في السؤال السابق، تأخّر الحسّاس يومًا واحدًا. ما أثر ذلك على موعد التسليم؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>يتأخّر يومًا</span></div><div class="sol-opt ok"><span class="so-k">ب)</span><span>لا يتأخّر، فللحسّاس فائضٌ زمنيّ يوم</span></div><div class="sol-opt bad"><span class="so-k">ج)</span><span>يتأخّر ثلاثة أيام</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>يتأخّر نصف يوم</span></div></div><p class="sol-why"><b>التعليل:</b> الحسّاس خارج المسار الحرج، وفائضه = ٤ − ٣ = يوم. التأخير ضمن الفائض لا يحرّك الموعد. لو تأخّر التطبيق (على المسار الحرج) لتأخّر المشروع.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٦.</span> طلبت لجنة العرض ميزةً إضافيّة في منتصف المشروع. ما التصرّف الصحيح؟</p><div class="sol-opts"><div class="sol-opt bad"><span class="so-k">أ)</span><span>الموافقة فورًا لإرضاء اللجنة</span></div><div class="sol-opt bad"><span class="so-k">ب)</span><span>الرفض دون نقاش</span></div><div class="sol-opt ok"><span class="so-k">ج)</span><span>تقدير أثرها على الجدول ثمّ القبول بتمديدٍ أو بحذف شيءٍ آخر</span></div><div class="sol-opt bad"><span class="so-k">د)</span><span>إضافتها سرًّا ليلًا دون إخبار أحد</span></div></div><p class="sol-why"><b>التعليل:</b> هذا «طلب تغيير». كلّ إضافةٍ لها ثمنٌ بالوقت؛ نقدّره ونقرّر. «أ» هي زحف النطاق، و«ب» تخسر صاحب المصلحة، و«د» تُرهق الفريق وتُخفي الحقيقة.</p></div>
+  <div class="sol-kind"><span>صح أم خطأ</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge f">خطأ</span> <span class="sq-n">١.</span> نجمع مُدد المهامّ المتوازية لنحصل على مدّة المشروع.</p><p class="sol-why"><b>التعليل:</b> المتوازية نأخذ أطولها فقط؛ مدّة المشروع = طول المسار الحرج.</p></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge t">صح</span> <span class="sq-n">٢.</span> أيّ يوم تأخيرٍ على المسار الحرج يؤخّر التسليم يومًا.</p><p class="sol-why"><b>التعليل:</b> لأنّ المسار الحرج هو أطول طريق، ولا فائض فيه.</p></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge f">خطأ</span> <span class="sq-n">٣.</span> الأفضل أن نزيد كلّ مهمّةٍ ٥٠٪ احتياطًا.</p><p class="sol-why"><b>التعليل:</b> الاحتياط الموزَّع يُستهلك بلا أن نشعر (قانون باركنسون). نضع احتياطيًّا واحدًا للمشروع قبل الموعد.</p></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge f">خطأ</span> <span class="sq-n">٤.</span> إذا رسم كلود مخطّط غانت فهو صحيحٌ ولا يحتاج فحصًا.</p><p class="sol-why"><b>التعليل:</b> كلود قد يرتّب المهامّ بلا اعتماديّة أو يحسب المدّة من الفرع الأقصر. نفحص الاعتماديّات ونحسب المسار الحرج بأنفسنا.</p></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge t">صح</span> <span class="sq-n">٥.</span> عمود «قيد العمل» في كانبان له حدٌّ أقصى، ولا نبدأ مهمّةً جديدة قبل إنهاء التي بين أيدينا.</p><p class="sol-why"><b>التعليل:</b> التنقّل بين مهامّ كثيرة يضيّع الوقت، و«أنهِ قبل أن تبدأ» تُخرج عملًا منجزًا فعلًا.</p></div>
+  <div class="sol-item"><p class="sol-tf-line"><span class="sol-badge t">صح</span> <span class="sq-n">٦.</span> تقرير الحالة الصادق مبكرًا («٣٥٪ بدل ٥٠٪») أفضل من «ماشين حسب الخطّة».</p><p class="sol-why"><b>التعليل:</b> الصدق المبكر يترك وقتًا للحلّ وللمساعدة، والمفاجأة في اليوم الأخير لا حلّ لها.</p></div>
+  <div class="sol-kind"><span>السيناريو — نموذج الإجابة</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> فريقكم يبني «تطبيق دليل الكلّيّة» في أسبوعين. اكتب: (أ) بيان نطاقٍ في ثلاثة أسطر، (ب) خمس مهامّ تصلح لهيكل تقسيم العمل.</p><p class="sol-why"><b>(أ)</b> «نسلّم تطبيق HTML واحدًا يعمل على الهاتف بلا إنترنت، فيه: الأقسام، وأرقام الغرف، ودليل المختبرات. خارج النطاق: تسجيل الدخول، والإشعارات، وأيّ بيانات طلبة.» <b>(ب)</b> مثلًا: جمع أسماء الأقسام والغرف في جدول (نور، يوم)، فحص الجدول مع لوحة الكلّيّة (زيد، يوم)، أمر البناء لكلود وتجربة النسخة الأولى (مصطفى، يوم)، تجربة الهاتف وتصحيح العرض (نور، يوم)، كتابة دليل الاستعمال (زيد، نصف يوم). المعيار: فعل + مُخرَج يُفحص + يومان أو أقلّ + شخصٌ واحد.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> الشبكة: جمع البيانات (٢) ← التحليل (٣) والرسوم (٢) معًا ← التقرير (٢). (أ) ما المسار الحرج ومدّة المشروع؟ (ب) ما فائض «الرسوم»؟ (ج) مرض صاحب «التحليل» يومًا، فما أثر ذلك؟</p><p class="sol-why"><b>(أ)</b> جمع البيانات ← التحليل ← التقرير = ٢ + ٣ + ٢ = <b>٧ أيام</b>. <b>(ب)</b> فائض الرسوم = ٣ − ٢ = <b>يوم</b>. <b>(ج)</b> التحليل على المسار الحرج، فيتأخّر المشروع يومًا إلّا إذا ساعده عضوٌ آخر؛ والأولى بالمساعدة صاحب «الرسوم» لأنّ عنده فائضًا.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> في اليوم الخامس من عشرة أيام: المخطّط ٥٠٪ والمنجز ٣٥٪، وعضوٌ فتح خمس مهامّ ولم يُنهِ أيًّا منها، والمنسّق يطلب تقرير الحالة. ماذا تفعل كقائد؟</p><p class="sol-why">أكتب تقريرًا صادقًا: «٣٥٪ بدل ٥٠٪، والمتأخّر التطبيق على المسار الحرج». أرفق خطّة تعويض: نوجّه المساعدة إلى مهامّ المسار الحرج، ونضع حدًّا لـ«قيد العمل» (مهمّة أو اثنتان للعضو، ينهي قبل أن يبدأ)، ونتّفق على معلَمٍ قريب يُفحص، ونستعمل الاحتياطيّ إن لزم. وأبدأ اجتماع الوقوف اليوميّ بأسئلته الثلاثة لكشف العوائق مبكّرًا.</p></div>
 
   <div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
 </div>
