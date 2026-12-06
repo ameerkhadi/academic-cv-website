@@ -1829,6 +1829,35 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
   <span class="chip">الأسبوع السابع</span>
   <h2 class="page-title">من الفكرة إلى الجدول: كيف نخطّط مشروعنا؟</h2>
   <svg class="page-underline" viewBox="0 0 320 30" preserveAspectRatio="none"><path d="M5 8 Q80 0 160 8 T315 8" fill="none" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round" filter="url(#sketchy)"/></svg>
+<!--gp7-video-->
+  <div class="gp7-vid" id="gp7-vid">
+    <button type="button" class="gp7-poster" id="gp7-poster" aria-label="انقر لرؤية الشرح">
+      <span class="gp7-play">▶</span>
+      <span class="gp7-pt1">انقر لرؤية الشرح</span>
+      <span class="gp7-pt2">شرح المحاضرة السابعة كاملةً بصوتٍ عراقيّ: النطاق، وتقسيم العمل، والتقدير بثلاث قيم، والمسار الحرج، وغانت، وكانبان.</span>
+    </button>
+  </div>
+  <p class="gp7-dlrow"><a class="gp7-dl" href="video/week7_walkthrough.mp4" download="gp-week7.mp4">⬇ تنزيل الفيديو</a> <small>MP4، ١٤ دقيقة، ٦٢ ميغابايت، بصوتٍ عراقيّ، يعمل على الهاتف بلا إنترنت بعد التنزيل.</small></p>
+  <script>
+    document.getElementById('gp7-poster').addEventListener('click', function(){
+      var v=document.createElement('video'); v.src='video/week7_walkthrough.mp4?v=202612060809'; v.controls=true; v.autoplay=true; v.playsInline=true;
+      this.replaceWith(v); var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    });
+  </script>
+  <style>
+    .gp7-vid{position:relative;width:100%;max-width:900px;margin:6px auto 8px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;border:3px solid #2b2f38;box-shadow:0 4px 14px rgba(0,0,0,.18);background:#11141a}
+    .gp7-vid video{position:absolute;inset:0;width:100%;height:100%;background:#0b0f16}
+    .gp7-poster{position:absolute;inset:0;width:100%;border:0;background:radial-gradient(circle at 50% 42%,#1f2a3c,#11141a 70%);color:#eef1f6;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:inherit}
+    .gp7-play{width:84px;height:84px;border-radius:50%;background:#16a34a;display:grid;place-items:center;font-size:38px;padding-inline-start:6px;box-shadow:0 0 0 10px rgba(22,163,74,.18)}
+    .gp7-poster:hover .gp7-play{transform:scale(1.06)}
+    .gp7-pt1{font-weight:700;font-size:1.25em;font-family:'Aref Ruqaa',serif}
+    .gp7-pt2{font-size:.88em;color:#9aa4b5;padding:0 14px;text-align:center}
+    .gp7-dlrow{text-align:center;margin:0 0 16px}
+    .gp7-dl{display:inline-block;background:#16a34a;color:#fff !important;font-weight:700;border-radius:999px;padding:6px 18px;text-decoration:none}
+    .gp7-dlrow small{color:var(--muted)}
+  </style>
+<!--/gp7-video-->
+
 
   <p class="lead-paragraph">شكّلنا الفريق في الأسبوع الأوّل، ثمّ انتقلنا مباشرةً إلى التنفيذ: التطبيق (٣)، والنموذج (٤)، والكتاب (٥). وفي الأسبوع السادس رأينا النتيجة: كلّ شيءٍ يحدث في الليلة الأخيرة. الحلقة المفقودة هي <b>التخطيط</b>: أن تعرف <b>ماذا</b> نعمل، و<b>مَن</b> يعمله، و<b>متى</b>، و<b>ما الذي ينتظر ماذا</b>. ثمّ نطبّق ذلك في نشاط <b>«أسبوع الإطلاق»</b>.</p>
 
