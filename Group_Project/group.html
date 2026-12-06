@@ -160,12 +160,122 @@ p{margin:.55em 0}
 .footer-note{text-align:center;color:var(--muted);margin-top:10px;font-size:calc(13px * var(--fs))}
 @media (max-width:520px){.rung:nth-child(n){margin-inline-start:0}.page-title{font-size:calc(25px * var(--fs))}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Aref+Ruqaa+Ink:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style id="ai-skin">
+/* ثيمة دفتر الذكاء الاصطناعيّ: خشب داكن، تبويبات ملوّنة كملفّات، ورقة مسطّرة بإطار أحمر، عناوين بخطّ الرقعة.
+   تُطبَّق فوق الأنماط الأصليّة ولا تحذفها، فلا يتغيّر محتوى أيّ أسبوع. */
+:root:root:root{
+  --paper:#f1f5fa; --ink:#1a3d8c; --muted:#4f6584; --line:#c9d6e6; --card:#ffffff;
+  --red:#d1342b; --blue:#1857a4; --green:#1f7a3d; --orange:#e07a1f; --teal:#0f7a72; --violet:#7a2ea6;
+  --pink:#e0578f; --lightblue:#3f8fd6; --brand:#c2410c; --ruleline:rgba(58,102,150,0.22);
+}
+html,body{min-height:100vh}
+body{
+  font-family:'Noto Naskh Arabic','Segoe UI',Tahoma,serif;
+  background-color:#3a434e;
+  background-image:
+    linear-gradient(90deg, rgba(0,0,0,0.10) 0 2px, transparent 2px 18px),
+    repeating-linear-gradient(100deg, #414d59 0, #414d59 40px, #48586a 40px, #48586a 80px, #39424c 80px, #39424c 120px);
+  background-attachment:fixed;
+}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at center, rgba(0,0,0,0) 40%, rgba(0,0,0,0.35) 100%);mix-blend-mode:multiply}
+.wrap{position:relative;z-index:1;max-width:min(97vw,920px);padding:clamp(10px,2.2vw,22px) 10px 70px}
+
+/* الرأس على الخشب */
+.course-bar{display:none !important}
+.master-header{display:flex;flex-direction:column;align-items:center;text-align:center;gap:3px;margin:0 0 14px;padding:0 8px}
+.mh-row{font-size:calc(clamp(12px,2.8vw,15px) * var(--fs,1));line-height:1.55;color:#fdf6e6;text-shadow:0 1px 2px rgba(0,0,0,.55)}
+.mh-row .mh-label{font-weight:700;color:#e0a94e}
+.mh-back{margin-top:8px;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(14px * var(--fs,1));color:#fff;text-decoration:none;
+  background:var(--brand);border-radius:255px 15px 225px 15px/15px 225px 15px 255px;padding:3px 16px;box-shadow:0 3px 8px rgba(0,0,0,.35);transform:rotate(-1deg)}
+.mh-back:hover{filter:brightness(1.1)}
+
+/* التبويبات: ملفّات ملوّنة مائلة */
+.tabs{position:relative;top:auto;background:transparent;border:0;gap:8px;padding:4px 8px 0;margin:0;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.35) transparent}
+.tabs::-webkit-scrollbar{height:5px}.tabs::-webkit-scrollbar-thumb{background:rgba(255,255,255,.35);border-radius:4px}
+.tabs .tab{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(14px * var(--fs,1));line-height:1.2;color:#fff;border:none;
+  border-radius:10px 10px 0 0;padding:7px 14px 10px;box-shadow:0 4px 8px rgba(0,0,0,.35);opacity:.78;outline:none;
+  transition:transform .15s ease,opacity .15s ease;white-space:nowrap}
+.tabs .tab:nth-child(7n+1){background:var(--blue);transform:rotate(-1.5deg) translateY(6px)}
+.tabs .tab:nth-child(7n+2){background:var(--green);transform:rotate(1.2deg) translateY(6px)}
+.tabs .tab:nth-child(7n+3){background:var(--orange);transform:rotate(-1deg) translateY(6px)}
+.tabs .tab:nth-child(7n+4){background:var(--violet);transform:rotate(1.4deg) translateY(6px)}
+.tabs .tab:nth-child(7n+5){background:var(--red);transform:rotate(-1.5deg) translateY(6px)}
+.tabs .tab:nth-child(7n+6){background:var(--pink);transform:rotate(1.2deg) translateY(6px)}
+.tabs .tab:nth-child(7n){background:var(--lightblue);transform:rotate(-1deg) translateY(6px)}
+.tabs .tab.sol{background:var(--teal) !important}
+.tabs .tab.active{opacity:1;transform:translateY(0) rotate(-.6deg) !important;box-shadow:0 6px 10px rgba(0,0,0,.4);color:#fff;outline:none}
+.tabs .tab:hover{opacity:.95}
+
+/* الورقة المسطّرة */
+.slide.active{
+  position:relative;z-index:2;
+  background-color:var(--paper);
+  background-image:repeating-linear-gradient(var(--paper), var(--paper) 27px, var(--ruleline) 28px);
+  border:2.5px solid var(--red);
+  box-shadow:0 22px 45px rgba(0,0,0,.5),0 6px 14px rgba(0,0,0,.35);
+  padding:clamp(16px,3.6vw,30px) clamp(16px,4.6vw,40px);
+  margin-top:6px;color:var(--ink)
+}
+
+/* العناوين */
+.chip{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(clamp(12px,2.6vw,15px) * var(--fs,1));background:var(--brand);color:#fff;
+  padding:4px 16px;border-radius:255px 15px 225px 15px/15px 225px 15px 255px;box-shadow:0 3px 6px rgba(0,0,0,.25);transform:rotate(-1.5deg)}
+.slide > .chip{display:table;margin:0 auto 6px}
+.page-title{font-family:'Aref Ruqaa Ink','Aref Ruqaa',serif;font-weight:700;color:var(--brand);text-align:center;
+  font-size:calc(clamp(22px,5.2vw,32px) * var(--fs,1));line-height:1.5}
+.slide > .page-underline{margin:0 auto 14px;width:min(70%,260px)}
+.page-underline path{stroke:#f0b400}
+.section-heading{font-family:'Aref Ruqaa',serif;color:var(--red);border-bottom:2.5px solid var(--red);width:fit-content;max-width:100%;
+  font-size:calc(clamp(17px,3.8vw,22px) * var(--fs,1));gap:8px}
+.section-heading .arrow-icon{width:22px;height:22px;flex:0 0 22px}
+.sol-week,.proj-t,.hw-title,.cs-title{font-family:'Aref Ruqaa',serif}
+.footer-note{color:var(--muted)}
+.nav-btn{font-family:'Aref Ruqaa',serif;font-weight:700;border-color:var(--ink);color:var(--ink)}
+
+/* ── 🧰 صندوق الأدوات ── */
+.tools-fab{position:fixed;bottom:18px;left:18px;z-index:310;display:flex;align-items:center;gap:7px;background:#2f2823;color:#f2e9dc;
+  border:1.5px solid rgba(255,255,255,.18);border-radius:24px;padding:9px 15px;cursor:pointer;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:14.5px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tools-fab .chev{display:inline-block;transition:transform .2s;font-size:11px;opacity:.8}
+body.tools-open .tools-fab .chev{transform:rotate(180deg)}
+.tools-tray{position:fixed;bottom:70px;left:18px;z-index:309;display:none;flex-direction:column;align-items:flex-start;gap:8px}
+body.tools-open .tools-tray{display:flex}
+.tools-tray button,.tb-fs{display:flex;align-items:center;gap:7px;background:#2f2823;color:#f2e9dc;border:1.5px solid rgba(255,255,255,.18);
+  border-radius:24px;padding:9px 15px;cursor:pointer;font-family:'Aref Ruqaa',serif;font-weight:700;font-size:14px;box-shadow:0 4px 12px rgba(0,0,0,.35)}
+.tb-fs{padding:5px 8px;gap:4px;cursor:default}
+.tb-fs button{box-shadow:none;border:1px solid rgba(255,255,255,.25);padding:3px 11px;font-size:14px}
+.tb-fs span{padding:0 6px}
+body.pen-on .tools-tray .tb-pen{background:#b52a22;border-color:#b52a22}
+/* القلم */
+#penCanvas{position:absolute;top:0;left:0;z-index:300;pointer-events:none;touch-action:auto}
+body.pen-on #penCanvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.pen-bar{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:320;display:none;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;
+  background:#2f2823;border:1.5px solid rgba(255,255,255,.18);border-radius:24px;padding:6px 10px;box-shadow:0 6px 16px rgba(0,0,0,.45);max-width:94vw}
+body.pen-on .pen-bar{display:flex}
+.pen-bar .pc{width:24px;height:24px;border-radius:50%;border:2px solid rgba(255,255,255,.5);cursor:pointer;padding:0}
+.pen-bar .pc.on{outline:3px solid #f0b400;outline-offset:1px}
+.pen-bar .pw{background:transparent;color:#f2e9dc;border:1px solid rgba(255,255,255,.3);border-radius:14px;padding:2px 9px;cursor:pointer;font:700 13px 'Aref Ruqaa',serif}
+.pen-bar .pw.on{background:#f0b400;color:#222}
+.pen-bar .sep{width:1px;height:20px;background:rgba(255,255,255,.25)}
+@media (max-width:560px){.tools-fab{bottom:14px;left:14px;padding:8px 13px;font-size:13.5px}.tools-tray{bottom:62px;left:14px}}
+
+/* الطباعة: ورقة بيضاء بلا خشب ولا أزرار */
+@media print{
+  body{background:#fff !important}body::after{display:none}
+  .tools-fab,.tools-tray,.pen-bar,#penCanvas,.tabs,.master-header,.page-nav{display:none !important}
+  .slide.active,body.print-all .slide{display:block !important;box-shadow:none;border:0;background:#fff;padding:0}
+  body.print-all .slide{break-after:page}
+}
+</style>
+
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
   <filter id="sketchy"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
 </defs></svg>
 <div class="wrap">
+<div class="master-header"><div class="mh-row"><span class="mh-label">المادة:</span> <span class="mh-value">مشروع المجموعة ٢ (Group Project I)</span></div><div class="mh-row"><span class="mh-label">القسم:</span> <span class="mh-value">قسم شبكات المعلومات · كلية تكنولوجيا المعلومات · جامعة بابل</span></div><div class="mh-row"><span class="mh-label">من قبل:</span> <span class="mh-value">د. أمير هادي</span></div><div class="mh-row"><span class="mh-label">السنة:</span> <span class="mh-value">٢٠٢٦</span></div><a class="mh-back" href="https://ameer.itbabylon.org/courses/">→ العودة إلى منصّة المادّة</a></div>
 <div class="course-bar"><a class="plat-back" href="https://ameer.itbabylon.org/courses/">→ العودة إلى منصّة المادّة</a><span>مشروع المجموعة ٢ · قسم شبكات المعلومات · جامعة بابل</span></div>
 <div class="tabs" id="tabs">
   <button class="tab active" data-target="slide-1">١<br>الأسبوع الأول</button>
@@ -1843,7 +1953,7 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
 
   <div class="gp7-act">
     <h4>📅 نشاط الأسبوع: «أسبوع الإطلاق»</h4>
-    <p style="margin:0">أنت <b>قائد فريق</b>، وأمامكم <b>عشرة أيام</b> قبل «يوم العرض». تمرّ بـ <b>١٦ قرارًا</b>: النطاق، وتقسيم العمل، والتقدير، والمسار الحرج، وكانبان، وطلب تغيير، وعضوٌ مريض، وكلود يخطئ في الحساب. ثمّ تحدّياتٌ سريعة حتّى ينتهي الوقت. الدرجة نصفها من أوّل محاولة في القرارات ونصفها من التحدّيات، والتحدّي الخاطئ ينقص نصف نقطة، فلا تخمّن. عدّادا <b>الجدول</b> و<b>الثقة</b> في الأعلى يبيّنان أثر قراراتك. (الأشخاص والأحداث محاكاة.)</p>
+    <p style="margin:0">أنت <b>قائد فريق</b>، وأمامكم <b>عشرة أيام</b> قبل «يوم العرض». تمرّ بـ <b>١٧ خطوة</b>: النطاق، وتقسيم العمل، والتقدير، والمسار الحرج، وكانبان، وطلب تغيير، وعضوٌ مريض، وكلود يخطئ في الحساب. ثمّ تحدّياتٌ سريعة حتّى ينتهي الوقت. الدرجة نصفها من أوّل محاولة في القرارات ونصفها من التحدّيات، والتحدّي الخاطئ ينقص نصف نقطة، فلا تخمّن. عدّادا <b>الجدول</b> و<b>الثقة</b> في الأعلى يبيّنان أثر قراراتك. (الأشخاص والأحداث محاكاة.)</p>
     <p class="mini-note" style="margin:6px 0 0">يُفتح النشاط في المحاضرة برمز بطاقتك ورمز النشاط الذي يعطيه المدرّس.</p>
     <a class="btn" href="https://ameer.itbabylon.org/gp-night/" target="_blank" rel="noopener">📅 افتح «أسبوع الإطلاق» ↗</a>
   </div>
@@ -2242,5 +2352,80 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
  var b=t&&document.querySelector('#tabs .tab[data-target="'+t+'"]');if(b){b.click();b.scrollIntoView({block:'nearest',inline:'center'});}}
  window.addEventListener('hashchange',openFromHash);if(document.readyState==='complete')setTimeout(openFromHash,50);else window.addEventListener('load',function(){setTimeout(openFromHash,50)});})();
 </script>
+<!-- 🧰 صندوق الأدوات: القلم، حجم الخطّ، طباعة التبويب، طباعة الكلّ (مثل دفتر الذكاء الاصطناعيّ) -->
+<button type="button" class="tools-fab" id="toolsFab" aria-expanded="false" aria-controls="toolsTray" title="القلم، والخطّ، والطباعة">🧰 <span>أدوات</span> <span class="chev">▲</span></button>
+<div class="tools-tray" id="toolsTray" role="menu" aria-label="أدوات الصفحة">
+  <button type="button" class="tb-pen" id="tbPen"><span>✏️</span><span>القلم</span></button>
+  <div class="tb-fs" aria-label="حجم الخطّ"><button type="button" id="tbFsDown" aria-label="تصغير الخطّ">ا−</button><span>🔤 الخطّ</span><button type="button" id="tbFsUp" aria-label="تكبير الخطّ">ا+</button></div>
+  <button type="button" id="tbPrintTab"><span>🖨</span><span>اطبع هذا الأسبوع</span></button>
+  <button type="button" id="tbPrintAll"><span>📚</span><span>اطبع الدفتر كلّه</span></button>
+</div>
+<div class="pen-bar" id="penBar" role="toolbar" aria-label="القلم">
+  <button type="button" class="pc on" data-c="#d1342b" style="background:#d1342b" aria-label="أحمر"></button>
+  <button type="button" class="pc" data-c="#1857a4" style="background:#1857a4" aria-label="أزرق"></button>
+  <button type="button" class="pc" data-c="#1f7a3d" style="background:#1f7a3d" aria-label="أخضر"></button>
+  <button type="button" class="pc" data-c="#e07a1f" style="background:#e07a1f" aria-label="برتقالي"></button>
+  <button type="button" class="pc" data-c="rgba(255,225,0,0.45)" data-hl="1" style="background:#ffe100" aria-label="قلم تظليل"></button>
+  <span class="sep"></span>
+  <button type="button" class="pw" data-w="2">رفيع</button><button type="button" class="pw on" data-w="4">وسط</button><button type="button" class="pw" data-w="8">عريض</button>
+  <span class="sep"></span>
+  <button type="button" class="pw" id="penUndo">↶ تراجع</button><button type="button" class="pw" id="penClear">🗑 امسح</button><button type="button" class="pw" id="penDone">✓ إنهاء</button>
+</div>
+<canvas id="penCanvas"></canvas>
+<script>
+(function(){
+  var body=document.body, fab=document.getElementById('toolsFab');
+  function setOpen(o){body.classList.toggle('tools-open',o);fab.setAttribute('aria-expanded',o?'true':'false');}
+  fab.onclick=function(e){e.stopPropagation();setOpen(!body.classList.contains('tools-open'));};
+  document.addEventListener('click',function(e){if(!e.target.closest('.tools-tray,.tools-fab'))setOpen(false);});
+
+  // حجم الخطّ: المتغيّر --fs موجود أصلًا في الدفتر
+  var fs=1; try{fs=parseFloat(localStorage.getItem('gpFs'))||1;}catch(e){}
+  function applyFs(){document.documentElement.style.setProperty('--fs',fs);try{localStorage.setItem('gpFs',fs);}catch(e){} setTimeout(sizeCanvas,60);}
+  applyFs();
+  document.getElementById('tbFsUp').onclick=function(){fs=Math.min(1.5,Math.round((fs+0.1)*10)/10);applyFs();};
+  document.getElementById('tbFsDown').onclick=function(){fs=Math.max(0.8,Math.round((fs-0.1)*10)/10);applyFs();};
+
+  // الطباعة
+  document.getElementById('tbPrintTab').onclick=function(){setOpen(false);setTimeout(function(){window.print();},80);};
+  document.getElementById('tbPrintAll').onclick=function(){setOpen(false);body.classList.add('print-all');setTimeout(function(){window.print();},80);};
+  window.addEventListener('afterprint',function(){body.classList.remove('print-all');});
+
+  // القلم: رسم فوق الصفحة، ولكلّ أسبوع رسومه، ويُحفظ في هذا الجهاز
+  var cv=document.getElementById('penCanvas'), ctx=cv.getContext('2d'), color='#d1342b', hl=false, width=4, cur=null;
+  var store={}; try{store=JSON.parse(localStorage.getItem('gpPen')||'{}');}catch(e){}
+  function tabId(){var s=document.querySelector('.slide.active');return s?s.id:'x';}
+  function strokes(){return store[tabId()]||(store[tabId()]=[]);}
+  function save(){try{localStorage.setItem('gpPen',JSON.stringify(store));}catch(e){}}
+  function sizeCanvas(){
+    var w=document.documentElement.scrollWidth, h=Math.max(document.documentElement.scrollHeight,body.scrollHeight), r=window.devicePixelRatio||1;
+    if(h>16000/r) r=Math.max(1,16000/h);
+    cv.style.width=w+'px';cv.style.height=h+'px';cv.width=Math.round(w*r);cv.height=Math.round(h*r);ctx.setTransform(r,0,0,r,0,0);redraw();
+  }
+  function line(s){if(s.p.length<2)return;ctx.strokeStyle=s.c;ctx.lineWidth=s.hl?s.w*4:s.w;ctx.lineCap='round';ctx.lineJoin='round';
+    ctx.globalCompositeOperation=s.hl?'multiply':'source-over';ctx.beginPath();ctx.moveTo(s.p[0][0],s.p[0][1]);
+    for(var i=1;i<s.p.length;i++)ctx.lineTo(s.p[i][0],s.p[i][1]);ctx.stroke();ctx.globalCompositeOperation='source-over';}
+  function redraw(){ctx.clearRect(0,0,cv.width,cv.height);strokes().forEach(line);}
+  function pt(e){return [Math.round(e.pageX),Math.round(e.pageY)];}
+  cv.addEventListener('pointerdown',function(e){if(!body.classList.contains('pen-on'))return;cv.setPointerCapture(e.pointerId);cur={c:color,w:width,hl:hl,p:[pt(e)]};});
+  cv.addEventListener('pointermove',function(e){if(!cur)return;cur.p.push(pt(e));redraw();line(cur);});
+  function end(){if(!cur)return;if(cur.p.length>1){strokes().push(cur);save();}cur=null;redraw();}
+  cv.addEventListener('pointerup',end);cv.addEventListener('pointercancel',end);
+  function penOn(o){body.classList.toggle('pen-on',o);if(o)sizeCanvas();}
+  document.getElementById('tbPen').onclick=function(){setOpen(false);penOn(!body.classList.contains('pen-on'));};
+  document.getElementById('penDone').onclick=function(){penOn(false);};
+  document.getElementById('penUndo').onclick=function(){strokes().pop();save();redraw();};
+  document.getElementById('penClear').onclick=function(){store[tabId()]=[];save();redraw();};
+  document.querySelectorAll('#penBar .pc').forEach(function(b){b.onclick=function(){document.querySelectorAll('#penBar .pc').forEach(function(x){x.classList.remove('on');});b.classList.add('on');color=b.dataset.c;hl=!!b.dataset.hl;};});
+  document.querySelectorAll('#penBar .pw[data-w]').forEach(function(b){b.onclick=function(){document.querySelectorAll('#penBar .pw[data-w]').forEach(function(x){x.classList.remove('on');});b.classList.add('on');width=+b.dataset.w;};});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')penOn(false);});
+  // تبديل الأسبوع أو تغيّر طول الصفحة: نعيد الرسم برسوم ذلك الأسبوع
+  document.addEventListener('click',function(e){if(e.target.closest('.tab,.nav-btn'))setTimeout(sizeCanvas,80);});
+  window.addEventListener('resize',function(){clearTimeout(window.__pr);window.__pr=setTimeout(sizeCanvas,150);});
+  window.addEventListener('load',sizeCanvas);
+  if(window.ResizeObserver)new ResizeObserver(function(){clearTimeout(window.__pr2);window.__pr2=setTimeout(sizeCanvas,200);}).observe(document.querySelector('.wrap'));
+})();
+</script>
+
 </body>
 </html>
