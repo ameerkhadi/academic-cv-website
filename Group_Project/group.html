@@ -1958,6 +1958,149 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
     <a class="btn" href="https://ameer.itbabylon.org/gp-night/" target="_blank" rel="noopener">📅 افتح «أسبوع الإطلاق» ↗</a>
   </div>
 
+<!-- ══════════ ✏️ نشاط القلم (الأسبوع السابع) ══════════ -->
+<style>
+.pa-intro{background:#fff8e1;border:2px dashed var(--orange);border-radius:14px 10px 16px 10px;padding:10px 16px;margin:12px 0 6px}
+.pa{background:var(--card);border:2px solid var(--ink);border-radius:16px 12px 18px 12px;padding:12px 16px 16px;margin:18px 0}
+.pa-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px}
+.pa-n{width:34px;height:34px;border-radius:50%;background:var(--orange);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-family:'Aref Ruqaa',serif;font-size:1.1em}
+.pa-t{font-family:'Aref Ruqaa',serif;font-weight:700;font-size:calc(19px * var(--fs,1));color:var(--ink)}
+.pa-tool{font-size:calc(13px * var(--fs,1));background:#efe8fa;color:#2c1c4a;border-radius:10px;padding:0 10px}
+.pa-ask{margin:4px 0 10px}
+.pa-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:8px 0}
+.pa-card{border:1.5px solid var(--line);background:#fffdf6;border-radius:10px;padding:14px 12px;text-align:center;min-height:62px;display:flex;align-items:center;justify-content:center;line-height:1.6}
+.pa-wbs{display:grid;grid-template-columns:1fr 70px 1fr;gap:10px 0;align-items:center;margin:10px 0}
+.pa-wbs .col{display:flex;flex-direction:column;gap:14px}
+.pa-del{border:2.5px solid var(--brand);border-radius:12px;padding:14px 10px;text-align:center;font-weight:700;background:#fff4ec}
+.pa-task{border:1.5px dashed var(--ink);border-radius:10px;padding:10px;text-align:center;background:#fffdf6;font-size:calc(15px * var(--fs,1))}
+.pa-tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:calc(15.5px * var(--fs,1))}
+.pa-tbl th{background:var(--ink);color:#fff;padding:8px;text-align:center}
+.pa-tbl td{border:1.5px solid var(--line);padding:10px 8px;text-align:center;background:#fffdf6}
+.pa-tbl td.blank{background:#fff;min-width:90px;height:48px}
+.pa-ans{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.pa-ans span{display:inline-flex;align-items:center;gap:8px}
+.pa-box{display:inline-block;min-width:96px;height:40px;border:2px solid var(--ink);border-radius:8px;background:#fff;vertical-align:middle}
+.pa-svg{width:100%;height:auto;display:block;margin:6px 0;background:#fff;border:1.5px solid var(--line);border-radius:12px}
+.pa-kb{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.pa-kc{border:2px solid var(--ink);border-radius:12px;background:#fff;min-height:230px;padding:8px;display:flex;flex-direction:column;gap:8px}
+.pa-kc h5{margin:0;text-align:center;font-family:'Aref Ruqaa',serif;font-size:calc(16px * var(--fs,1))}
+.pa-note{background:#fff3a6;border-radius:4px;padding:8px;box-shadow:1px 2px 3px rgba(0,0,0,.18);font-size:calc(14.5px * var(--fs,1));text-align:center}
+.pa-story{background:#eef4fb;color:#10304f;border-radius:10px;padding:8px 14px;margin:8px 0}
+.pa-sol{margin-top:10px;font-size:calc(14px * var(--fs,1));color:var(--muted)}
+@media (max-width:560px){.pa-wbs{grid-template-columns:1fr 34px 1fr}.pa-kb{grid-template-columns:1fr}.pa-kc{min-height:150px}}
+</style>
+
+<div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>✏️ نشاط القلم: حُلّ على الصفحة نفسها</span></div>
+<div class="pa-intro">افتح <b>🧰 أدوات</b> أسفل الصفحة، ثمّ اختر <b>✏️ القلم</b>. ارسم وأشّر واكتب على الأنشطة الستّة مباشرةً. لكلّ لونٍ معنى في النشاط، و<b>↶ تراجع</b> يمحو آخر خطّ. رسومك تبقى محفوظةً على جهازك، فارجع إليها متى شئت. الحلول في تبويب <b>🔑 الحلول والتعليل</b>، فحاول أوّلًا.</div>
+
+<!-- ١ النطاق -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">١</span><span class="pa-t">داخل النطاق أم خارجه؟</span><span class="pa-tool">🟢 أخضر · 🔴 أحمر</span></div>
+  <p class="pa-ask">مشروعكم: «نظام ريٍّ ذكيّ» يسلّم ثلاثة أشياء: نموذجًا على Wokwi، وتطبيقًا يعرض القراءات، وعرضًا مدّته خمس دقائق. <b>ضع دائرةً خضراء</b> حول كلّ طلبٍ داخل النطاق، و<b>اشطب بالأحمر</b> كلّ طلبٍ خارجه.</p>
+  <div class="pa-cards">
+    <div class="pa-card">دائرة المضخّة والحسّاس على Wokwi</div>
+    <div class="pa-card">رسالة SMS للمزارع حين تجفّ التربة</div>
+    <div class="pa-card">شاشة تعرض آخر عشر قراءات</div>
+    <div class="pa-card">حسابات للمستخدمين بكلمة سرّ</div>
+    <div class="pa-card">شراء حسّاسٍ حقيقيّ من السوق</div>
+    <div class="pa-card">شرائح العرض لخمس دقائق</div>
+    <div class="pa-card">ثيمٌ داكن وألوانٌ متحرّكة للتطبيق</div>
+    <div class="pa-card">تجربة العرض مرّتين قبل يوم العرض</div>
+  </div>
+</div>
+
+<!-- ٢ WBS -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">٢</span><span class="pa-t">ابنِ شجرة تقسيم العمل (WBS)</span><span class="pa-tool">🔵 أزرق · 🔴 أحمر</span></div>
+  <p class="pa-ask"><b>ارسم خطًّا أزرق</b> من كلّ مهمّةٍ إلى المُخرَج الذي تنتمي إليه. ومهمّةٌ واحدة ليست مهمّةً حقيقيّة: <b>اشطبها بالأحمر</b> واكتب بجانبها لماذا.</p>
+  <div class="pa-wbs">
+    <div class="col">
+      <div class="pa-task">كود الحسّاس واختباره على Wokwi</div>
+      <div class="pa-task">شاشة القراءات في التطبيق</div>
+      <div class="pa-task">تجربة العرض أمام الفريق</div>
+      <div class="pa-task">اشتغل على المشروع</div>
+      <div class="pa-task">ربط التطبيق بالحسّاس</div>
+      <div class="pa-task">دائرة المضخّة على Wokwi</div>
+      <div class="pa-task">شرائح العرض</div>
+    </div>
+    <div></div>
+    <div class="col" style="justify-content:space-around;height:100%">
+      <div class="pa-del">📟 النموذج</div>
+      <div class="pa-del">📱 التطبيق</div>
+      <div class="pa-del">🎤 العرض</div>
+    </div>
+  </div>
+</div>
+
+<!-- ٣ PERT -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">٣</span><span class="pa-t">احسب التقدير بثلاث قيم</span><span class="pa-tool">✏️ أيّ لون</span></div>
+  <p class="pa-ask">المدّة = (المتفائل + ٤ × الأغلب + المتشائم) ÷ ٦. <b>اكتب الحساب والنتيجة</b> في الخانة الفارغة، ثمّ <b>ضع نجمةً</b> بجانب المهمّة التي يرفع «المتشائمُ» تقديرَها أكثر من غيرها.</p>
+  <table class="pa-tbl">
+    <tr><th>المهمّة</th><th>المتفائل</th><th>الأغلب</th><th>المتشائم</th><th>التقدير (أيام)</th></tr>
+    <tr><td>كود الحسّاس</td><td>٢</td><td>٣</td><td>١٦</td><td class="blank"></td></tr>
+    <tr><td>شرائح العرض</td><td>١</td><td>٢</td><td>٣</td><td class="blank"></td></tr>
+    <tr><td>التطبيق</td><td>٣</td><td>٥</td><td>١٣</td><td class="blank"></td></tr>
+  </table>
+</div>
+
+<!-- ٤ الشبكة والمسار الحرج -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">٤</span><span class="pa-t">لوّن المسار الحرج</span><span class="pa-tool">🔴 أحمر · 🟢 أخضر</span></div>
+  <p class="pa-ask">الأسهم تعني «لا تبدأ قبل أن تنتهي». <b>اكتب طول كلّ طريق</b> من «البداية» إلى «النهاية» بجانبه، ثمّ <b>لوّن أطول طريقٍ بالأحمر</b>، واكتب <b>الفائض بالأخضر</b> فوق كلّ مهمّةٍ ليست عليه.</p>
+  <svg class="pa-svg" viewBox="0 0 760 330" role="img" aria-label="شبكة مهام: التصميم ثم ثلاث مهام متوازية ثم الربط ثم العرض">
+    <defs><marker id="paA" markerWidth="10" markerHeight="10" refX="9" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1a3d8c"/></marker></defs>
+    <g font-family="Noto Naskh Arabic, Tahoma, sans-serif" font-size="17" text-anchor="middle" fill="#1a3d8c">
+      <circle cx="715" cy="165" r="30" fill="#f1f5fa" stroke="#1a3d8c" stroke-width="2"/><text x="715" y="171" font-size="15">البداية</text>
+      <rect x="560" y="135" width="110" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="615" y="160">التصميم</text><text x="615" y="183" font-size="15">٢ يوم</text>
+      <rect x="370" y="20" width="130" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="435" y="45">كود الحسّاس</text><text x="435" y="68" font-size="15">٣ أيام</text>
+      <rect x="370" y="135" width="130" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="435" y="160">التطبيق</text><text x="435" y="183" font-size="15">٥ أيام</text>
+      <rect x="370" y="250" width="130" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="435" y="275">دليل الاستعمال</text><text x="435" y="298" font-size="15">٢ يوم</text>
+      <rect x="200" y="80" width="110" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="255" y="105">الربط</text><text x="255" y="128" font-size="15">٢ يوم</text>
+      <rect x="60" y="165" width="110" height="60" rx="10" fill="#fff" stroke="#1a3d8c" stroke-width="2"/><text x="115" y="190">تجهيز العرض</text><text x="115" y="213" font-size="15">١ يوم</text>
+      <circle cx="30" cy="290" r="27" fill="#f1f5fa" stroke="#1a3d8c" stroke-width="2"/><text x="30" y="296" font-size="15">النهاية</text>
+    </g>
+    <g stroke="#1a3d8c" stroke-width="2" fill="none" marker-end="url(#paA)">
+      <path d="M685 165 L672 165"/>
+      <path d="M560 150 L502 60"/><path d="M560 165 L502 165"/><path d="M560 180 L502 270"/>
+      <path d="M370 55 L312 100"/><path d="M370 160 L312 125"/>
+      <path d="M200 125 L172 180"/><path d="M370 285 L172 210"/>
+      <path d="M90 225 L50 268"/>
+    </g>
+  </svg>
+  <div class="pa-ans"><span>مدّة المشروع: <i class="pa-box"></i> يوم</span><span>فائض كود الحسّاس: <i class="pa-box"></i></span><span>فائض دليل الاستعمال: <i class="pa-box"></i></span></div>
+</div>
+
+<!-- ٥ غانت -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">٥</span><span class="pa-t">ارسم مخطّط غانت بنفسك</span><span class="pa-tool">🔴 أحمر · 🔵 أزرق · 🟡 تظليل</span></div>
+  <p class="pa-ask">انقل الشبكة السابقة إلى أيّام: <b>ارسم شريطًا</b> لكلّ مهمّة، بالأحمر للمسار الحرج وبالأزرق لما له فائض. يوم العرض بعد <b>اليوم ١٢</b>، <b>فظلّل بالأصفر</b> الاحتياطيّ في مكانه الصحيح، وارسم <b>نجمةً</b> على يوم «المعلَم» الذي تفحص فيه أنّ الحسّاس يقرأ قيمةً صحيحة.</p>
+  <svg class="pa-svg" viewBox="0 0 760 300" role="img" aria-label="شبكة غانت فارغة لاثني عشر يوما">
+    <g font-family="Noto Naskh Arabic, Tahoma, sans-serif" font-size="15" fill="#1a3d8c" text-anchor="middle">
+      <text x="680" y="28" font-weight="700">المهمّة</text>
+      <text x="580" y="28">١</text><text x="533" y="28">٢</text><text x="486" y="28">٣</text><text x="439" y="28">٤</text><text x="392" y="28">٥</text><text x="345" y="28">٦</text><text x="298" y="28">٧</text><text x="251" y="28">٨</text><text x="204" y="28">٩</text><text x="157" y="28">١٠</text><text x="110" y="28">١١</text><text x="63" y="28">١٢</text>
+      <text x="680" y="68">التصميم</text><text x="680" y="108">كود الحسّاس</text><text x="680" y="148">التطبيق</text><text x="680" y="188">دليل الاستعمال</text><text x="680" y="228">الربط</text><text x="680" y="268">تجهيز العرض</text>
+    </g>
+    <g stroke="#c9d6e6" stroke-width="1.2">
+      <path d="M604 40 V285 M557 40 V285 M510 40 V285 M463 40 V285 M416 40 V285 M369 40 V285 M322 40 V285 M275 40 V285 M228 40 V285 M181 40 V285 M134 40 V285 M87 40 V285 M40 40 V285"/>
+      <path d="M40 40 H740 M40 85 H740 M40 125 H740 M40 165 H740 M40 205 H740 M40 245 H740 M40 285 H740"/>
+    </g>
+    <path d="M40 40 V285" stroke="#d1342b" stroke-width="2.5" stroke-dasharray="6 4"/><text x="40" y="298" text-anchor="middle" font-size="12" fill="#d1342b" font-family="Noto Naskh Arabic, Tahoma, sans-serif">يوم العرض</text>
+  </svg>
+</div>
+
+<!-- ٦ كانبان -->
+<div class="pa">
+  <div class="pa-h"><span class="pa-n">٦</span><span class="pa-t">حرّك أوراق كانبان</span><span class="pa-tool">🔵 أزرق · 🔴 أحمر</span></div>
+  <div class="pa-story"><b>صباح اليوم السادس:</b> أنهى زيد «منطق المضخّة». ثمّ بدأت نور «شاشة الإعدادات» و«شرائح العرض». ويريد مصطفى أن يبدأ «دليل الاستعمال» الآن. <b>حدّ «قيد العمل» = ٢.</b></div>
+  <p class="pa-ask"><b>ارسم سهمًا أزرق</b> لكلّ ورقةٍ تتحرّك إلى عمودها الجديد. وإذا كانت هناك حركةٌ تكسر القاعدة، <b>ارسم عليها ✗ أحمر</b> واكتب ماذا يفعل مصطفى بدلًا منها.</p>
+  <div class="pa-kb">
+    <div class="pa-kc"><h5>📋 للعمل</h5><div class="pa-note">شاشة الإعدادات</div><div class="pa-note">شرائح العرض</div><div class="pa-note">دليل الاستعمال</div></div>
+    <div class="pa-kc"><h5>⚙️ قيد العمل (حدّ ٢)</h5><div class="pa-note">منطق المضخّة</div></div>
+    <div class="pa-kc"><h5>✅ تمّ</h5><div class="pa-note">التصميم</div><div class="pa-note">كود الحسّاس</div></div>
+  </div>
+</div>
+
 <div class="section-heading"><svg class="arrow-icon" viewBox="0 0 30 30"><path d="M4 15 H24 M17 7 L25 15 L17 23" fill="none" stroke="var(--red)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" filter="url(#sketchy)"/></svg><span>📝 أسئلة المراجعة</span></div>
   <p class="dt-cap">أوّلًا · الاختيار من متعدد</p>
   <div class="mcq-item"><span class="q-num">١.</span> أيّ مما يأتي يحدّده <b>بيان النطاق</b>؟
@@ -2321,7 +2464,15 @@ box.onclick=function(e){var b=e.target.closest('button');if(!b)return;
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> الشبكة: جمع البيانات (٢) ← التحليل (٣) والرسوم (٢) معًا ← التقرير (٢). (أ) ما المسار الحرج ومدّة المشروع؟ (ب) ما فائض «الرسوم»؟ (ج) مرض صاحب «التحليل» يومًا، فما أثر ذلك؟</p><p class="sol-why"><b>(أ)</b> جمع البيانات ← التحليل ← التقرير = ٢ + ٣ + ٢ = <b>٧ أيام</b>. <b>(ب)</b> فائض الرسوم = ٣ − ٢ = <b>يوم</b>. <b>(ج)</b> التحليل على المسار الحرج، فيتأخّر المشروع يومًا إلّا إذا ساعده عضوٌ آخر؛ والأولى بالمساعدة صاحب «الرسوم» لأنّ عنده فائضًا.</p></div>
   <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> في اليوم الخامس من عشرة أيام: المخطّط ٥٠٪ والمنجز ٣٥٪، وعضوٌ فتح خمس مهامّ ولم يُنهِ أيًّا منها، والمنسّق يطلب تقرير الحالة. ماذا تفعل كقائد؟</p><p class="sol-why">أكتب تقريرًا صادقًا: «٣٥٪ بدل ٥٠٪، والمتأخّر التطبيق على المسار الحرج». أرفق خطّة تعويض: نوجّه المساعدة إلى مهامّ المسار الحرج، ونضع حدًّا لـ«قيد العمل» (مهمّة أو اثنتان للعضو، ينهي قبل أن يبدأ)، ونتّفق على معلَمٍ قريب يُفحص، ونستعمل الاحتياطيّ إن لزم. وأبدأ اجتماع الوقوف اليوميّ بأسئلته الثلاثة لكشف العوائق مبكّرًا.</p></div>
 
-  <div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
+    <div class="sol-kind"><span>✏️ نشاط القلم — الحلول</span><span class="sk-line"></span></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">١.</span> داخل النطاق أم خارجه؟</p><div class="sol-opt ok"><span class="so-k">🟢</span><span>داخل: دائرة المضخّة والحسّاس على Wokwi · شاشة آخر عشر قراءات · شرائح العرض · تجربة العرض مرّتين.</span></div><div class="sol-opt bad"><span class="so-k">🔴</span><span>خارج: رسالة SMS · حسابات بكلمة سرّ · شراء حسّاسٍ حقيقيّ · الثيم الداكن والألوان المتحرّكة.</span></div><p class="sol-why"><b>التعليل:</b> كلّ ما يخدم أحد المُخرَجات الثلاثة داخل النطاق. والثيم الداكن مثالٌ نموذجيّ على زحف النطاق: جميل، لكنّه لا يقرّبنا من التسليم. وإن طُلب شيءٌ منها فهو «طلب تغيير» يُقدَّر أثره أوّلًا.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٢.</span> شجرة تقسيم العمل</p><div class="sol-opt ok"><span class="so-k">📟</span><span>النموذج ← كود الحسّاس واختباره · دائرة المضخّة على Wokwi</span></div><div class="sol-opt ok"><span class="so-k">📱</span><span>التطبيق ← شاشة القراءات · ربط التطبيق بالحسّاس</span></div><div class="sol-opt ok"><span class="so-k">🎤</span><span>العرض ← شرائح العرض · تجربة العرض أمام الفريق</span></div><div class="sol-opt bad"><span class="so-k">✗</span><span>«اشتغل على المشروع»</span></div><p class="sol-why"><b>التعليل:</b> ليس لها نهايةٌ تُفحص، ولا تُقدَّر مدّتها، ولا صاحبٌ واحد لها. المهمّة الجيّدة: فعلٌ + مُخرَجٌ يُفحص + يومان أو أقلّ + شخصٌ واحد.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٣.</span> التقدير بثلاث قيم</p><div class="sol-opt ok"><span class="so-k">⭐</span><span>كود الحسّاس: (٢ + ٤×٣ + ١٦) ÷ ٦ = ٣٠ ÷ ٦ = <b>٥ أيام</b></span></div><div class="sol-opt ok"><span class="so-k"></span><span>شرائح العرض: (١ + ٤×٢ + ٣) ÷ ٦ = ١٢ ÷ ٦ = <b>يومان</b></span></div><div class="sol-opt ok"><span class="so-k"></span><span>التطبيق: (٣ + ٤×٥ + ١٣) ÷ ٦ = ٣٦ ÷ ٦ = <b>٦ أيام</b></span></div><p class="sol-why"><b>التعليل:</b> النجمة لكود الحسّاس: «الأغلب» ٣ لكنّ التقدير ٥، أي يومان إضافيّان بسبب متشائمٍ كبير (١٦). المتشائم يكشف المخاطرة المخفيّة، فهذه المهمّة تحتاج نقطة فحصٍ مبكّرة.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٤.</span> المسار الحرج</p><div class="sol-opt bad"><span class="so-k"></span><span>التصميم ← كود الحسّاس ← الربط ← تجهيز العرض = ٢ + ٣ + ٢ + ١ = ٨</span></div><div class="sol-opt ok"><span class="so-k">🔴</span><span>التصميم ← التطبيق ← الربط ← تجهيز العرض = ٢ + ٥ + ٢ + ١ = <b>١٠ أيام</b> (المسار الحرج)</span></div><div class="sol-opt bad"><span class="so-k"></span><span>التصميم ← دليل الاستعمال ← تجهيز العرض = ٢ + ٢ + ١ = ٥</span></div><p class="sol-why"><b>التعليل:</b> مدّة المشروع ١٠ أيام. فائض كود الحسّاس = ٥ − ٣ = <b>يومان</b> (ينتظر التطبيق قبل الربط). وفائض دليل الاستعمال = ١٠ − ٥ = <b>٥ أيام</b>. تأخير التطبيق يومًا يؤخّر التسليم يومًا، أمّا تأخير الدليل ثلاثة أيام فلا يغيّر شيئًا.</p></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٥.</span> مخطّط غانت</p><div class="sol-opt ok"><span class="so-k">🔴</span><span>التصميم ١–٢ · التطبيق ٣–٧ · الربط ٨–٩ · تجهيز العرض ١٠</span></div><div class="sol-opt ok"><span class="so-k">🔵</span><span>كود الحسّاس ٣–٥ (فائضه ٦–٧) · دليل الاستعمال ٣–٤ (فائضه حتّى اليوم ٩)</span></div><div class="sol-opt ok"><span class="so-k">🟡</span><span>الاحتياطيّ: اليومان ١١ و١٢، في آخر المشروع وقبل يوم العرض مباشرةً، لا موزّعًا على المهامّ.</span></div><div class="sol-opt ok"><span class="so-k">⭐</span><span>المعلَم: اليوم ٤، في منتصف مهمّة الحسّاس، فتظهر المشكلة وهي صغيرة.</span></div></div>
+  <div class="sol-item"><p class="sol-q"><span class="sq-n">٦.</span> أوراق كانبان</p><div class="sol-opt ok"><span class="so-k">→</span><span>«منطق المضخّة»: من قيد العمل إلى تمّ.</span></div><div class="sol-opt ok"><span class="so-k">→</span><span>«شاشة الإعدادات» و«شرائح العرض»: من للعمل إلى قيد العمل. صار العمود ٢ من ٢، أي ممتلئًا.</span></div><div class="sol-opt bad"><span class="so-k">✗</span><span>«دليل الاستعمال» لا يدخل الآن.</span></div><p class="sol-why"><b>التعليل:</b> حدّ «قيد العمل» ممتلئ. فبدل أن يفتح مصطفى مهمّةً ثالثة، يساعد نور في إحدى المهمّتين حتّى تنتهي، ثمّ يبدأ الدليل. القاعدة: أنهِ قبل أن تبدأ.</p></div>
+
+<div class="page-nav"><button class="nav-btn nav-prev" onclick="navigateSlide(-1)">→ السابق</button><button class="nav-btn nav-next" onclick="navigateSlide(1)">التالي ←</button></div>
 </div>
 <!-- ============ END SLIDE SOL ============ -->
 
