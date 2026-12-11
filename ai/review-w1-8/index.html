@@ -212,6 +212,7 @@ function go(fn, ...args){ clearInterval(tick); nav.hidden = true; window.scrollT
 
 /* ---------- print all questions with solutions ---------- */
 function printAll(){
+  try{ new Image().src='https://ameer.itbabylon.org/sensors-api/hit?p=ai-rev8-print&n=1&t='+Date.now(); }catch(e){}
   let el = document.getElementById('printv');
   if (!el) { el = document.createElement('div'); el.id = 'printv'; document.body.appendChild(el); }
   const tot = BANK.reduce((s,w) => s + w.mcq.length + w.tf.length + w.short.length + w.long.length, 0);
@@ -371,6 +372,7 @@ function modal(t, p, ok, fn){
 
 /* ---------- results ---------- */
 function results(){
+  try{ new Image().src='https://ameer.itbabylon.org/sensors-api/hit?p=ai-rev8-done&n=1&t='+Date.now(); }catch(e){}
   S.done = true;
   const tot = S.qs.reduce((s,q) => s + weight(q), 0), got = S.qs.reduce((s,q) => s + scoreOf(q, S.ans[q.id]) * weight(q), 0);
   const pct = Math.round(100 * got / tot);
@@ -500,5 +502,6 @@ document.addEventListener('keydown', e => {
 });
 home();
 </script>
+<script>/* visit counter: no personal data */(function(p){var n="0";try{if(!localStorage.getItem("v_"+p)){localStorage.setItem("v_"+p,"1");n="1"}}catch(e){}new Image().src="https://ameer.itbabylon.org/sensors-api/hit?p="+p+"&n="+n+"&t="+Date.now()})("ai-rev8");</script>
 </body>
 </html>
