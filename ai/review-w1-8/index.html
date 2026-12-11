@@ -137,6 +137,28 @@ textarea.ans:disabled{opacity:.75}
 #cf{position:fixed;inset:0;pointer-events:none;z-index:30}
 @media(max-width:600px){.modes{grid-template-columns:1fr}.tc{min-height:130px;padding:16px}.tc h3{font-size:18px}.brow{grid-template-columns:110px 1fr 56px;font-size:13.5px}.op{font-size:15.5px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+#printv{display:none}
+@media print{
+  @page{size:A4;margin:14mm 13mm}
+  html,body{background:#fff!important;color:#000!important}
+  body::before,body::after{display:none!important}
+  body>*:not(#printv){display:none!important}
+  #printv{display:block;font:12pt/1.75 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:#000;direction:rtl}
+  #printv h1{font-size:19pt;text-align:center;margin:0 0 2pt}
+  #printv .sub{text-align:center;font-size:10.5pt;color:#333;margin:0 0 10pt;border-bottom:1.5pt solid #000;padding-bottom:6pt}
+  #printv h2{font-size:15pt;margin:12pt 0 4pt;padding:3pt 8pt;background:#eee;border-right:4pt solid #000;break-after:avoid}
+  #printv h3{font-size:12.5pt;margin:8pt 0 3pt;text-decoration:underline;break-after:avoid}
+  #printv .pq{break-inside:avoid;margin:0 0 7pt;padding:5pt 7pt;border:.6pt solid #bbb;border-radius:4pt}
+  #printv .pq .qq{font-weight:600}
+  #printv .pq ol{margin:2pt 20pt 0;padding:0;list-style:none}
+  #printv .pq ol li.ok{font-weight:700;text-decoration:underline}
+  #printv .ans{margin-top:3pt;padding-top:3pt;border-top:.6pt dashed #888;font-size:11pt}
+  #printv .ans b.k{display:inline-block;margin-left:4pt}
+  #printv .ans ul{margin:2pt 18pt 0}
+  #printv .long{break-inside:auto}
+  #printv .foot{margin-top:12pt;text-align:center;font-size:9.5pt;color:#444}
+}
 </style>
 </head>
 <body>
@@ -187,6 +209,30 @@ const answered = (q, a) => a && (q.type === 'mcq' || q.type === 'tf' ? a.v !== u
 let S = null, tick = null;
 function go(fn, ...args){ clearInterval(tick); nav.hidden = true; window.scrollTo({top:0}); fn(...args); }
 
+
+/* ---------- print all questions with solutions ---------- */
+function printAll(){
+  let el = document.getElementById('printv');
+  if (!el) { el = document.createElement('div'); el.id = 'printv'; document.body.appendChild(el); }
+  const tot = BANK.reduce((s,w) => s + w.mcq.length + w.tf.length + w.short.length + w.long.length, 0);
+  let h = `<h1>مراجعة ما قبل الامتحان: الأسئلة مع الحلول</h1>
+    <p class="sub">مادّة الذكاء الاصطناعي وتحليل البيانات · د. أمير هادي · ${AR(tot)} سؤالًا من الأسابيع ${BANK.map(w => AR(w.n)).join('، ')}</p>`;
+  let k = 0;
+  BANK.forEach(w => {
+    h += `<h2>الأسبوع ${ORD[w.n] || AR(w.n)}: ${esc(w.title)}</h2>`;
+    if (w.mcq.length) { h += `<h3>${TYPES.mcq}</h3>`; w.mcq.forEach(q => { k++;
+      h += `<div class="pq"><div class="qq">${AR(k)}. ${q.q}</div><ol>${q.o.map((o,i) => `<li class="${i===q.a?'ok':''}">${LET[i]}) ${o}${i===q.a?' ✓':''}</li>`).join('')}</ol>
+        <div class="ans"><b class="k">الإجابة: ${LET[q.a]}</b>${q.why ? ' — ' + q.why : ''}</div></div>`; }); }
+    if (w.tf.length) { h += `<h3>${TYPES.tf}</h3>`; w.tf.forEach(q => { k++;
+      h += `<div class="pq"><div class="qq">${AR(k)}. ${q.q}</div><div class="ans"><b class="k">الإجابة: ${q.a ? 'صح ✓' : 'خطأ ✗'}</b>${q.why ? ' — ' + q.why : ''}</div></div>`; }); }
+    ['short','long'].forEach(t => { if (w[t].length) { h += `<h3>${TYPES[t]}</h3>`; w[t].forEach(q => { k++;
+      h += `<div class="pq ${t==='long'?'long':''}"><div class="qq">${AR(k)}. ${q.q}</div><div class="ans"><b class="k">نموذج الإجابة:</b><ul>${(q.pts||[]).map(p => `<li>${p}</li>`).join('')}</ul>${q.note ? `<p>${q.note}</p>` : ''}</div></div>`; }); } });
+  });
+  h += `<p class="foot">جميع الحقوق محفوظة © د. أمير هادي</p>`;
+  el.innerHTML = h;
+  setTimeout(() => window.print(), 50);
+}
+
 /* ---------- home ---------- */
 function home(){
   const qn = BANK.reduce((s,w) => s + w.mcq.length + w.tf.length + w.short.length + w.long.length, 0);
@@ -201,7 +247,7 @@ function home(){
     <div class="types">${[['mcq','t1','🔘','اختيار من متعدّد','اختر الإجابة الصحيحة من أربعة خيارات'],['tf','t2','✔️','صح أو خطأ','احكم على العبارة، ثمّ اقرأ السبب'],['short','t3','✍️','إجابة قصيرة','اكتب جوابك، ثمّ قارنه بنقاط التصحيح'],['long','t4','🧭','سيناريو ومقالي','مواقف من العمل الإداري بإجابةٍ مفصّلة']].map(([t,c,ic,h,p]) => {
       const n = BANK.reduce((s,w) => s + w[t].length, 0);
       return `<button class="tc ${c}" data-type="${t}"><span class="cnt">${AR(n)}<small>سؤالًا</small></span><span class="ic">${ic}</span><h3>${h}</h3><p>${p}</p></button>`; }).join('')}</div>
-    <div class="row" style="justify-content:center;margin-bottom:26px"><button class="ghost" id="mExam">📝 اختبار شامل بإعداداتك</button><button class="ghost" id="mQuick">⚡ تحدٍّ سريع (١٠ أسئلة)</button></div>
+    <div class="row" style="justify-content:center;margin-bottom:26px"><button class="ghost" id="mExam">📝 اختبار شامل بإعداداتك</button><button class="ghost" id="mQuick">⚡ تحدٍّ سريع (١٠ أسئلة)</button><button class="ghost" id="mPrint">🖨 اطبع كلّ الأسئلة مع الحلول</button></div>
     <h2 class="sec">📚 مراجعة أسبوعًا بأسبوع</h2>
     <div class="weeks">${BANK.map(w => {
       const n = w.mcq.length + w.tf.length + w.short.length + w.long.length;
@@ -211,6 +257,7 @@ function home(){
         ${b !== undefined ? `<br><span class="best">أفضل نتيجة ${AR(b)}٪</span>` : ''}</span></button>`; }).join('')}</div>
     <p class="dim" style="text-align:center;margin-top:26px;font-size:13px">تُحفظ أفضل نتائجك على هذا الجهاز فقط. لا تُرسل إجاباتك إلى أيّ مكان.</p></div>`;
   $('#mExam').onclick = () => go(setup);
+  $('#mPrint').onclick = printAll;
   $('#mQuick').onclick = () => start({weeks: BANK.map(w=>w.n), types:['mcq','tf'], acts:false, count:10, mode:'practice', timer:false, title:'تحدٍّ سريع'});
   app.querySelectorAll('.wk').forEach(b => b.onclick = () => go(week, +b.dataset.w));
   app.querySelectorAll('.tc').forEach(b => b.onclick = () => start({weeks: BANK.map(w=>w.n), types:[b.dataset.type], acts:false, count:0, mode:'practice', timer:false, order:'keep', title: TYPES[b.dataset.type]}));
